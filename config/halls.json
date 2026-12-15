@@ -11,7 +11,7 @@
    ],
    "radius_cm": 4800,
    "default": "1F",
-   "_toggles說明": "toggles：面板上的開關按鈕，按下（on）時隱藏 hide 裡的物件。歌劇院 2F 樓梯外側牆面會擋住樓梯，Fusion 拆成 OH_Aud_Wall_2F_StairOuter*（2026-10-30 James 第 6 點），按「露出樓梯」隱藏。 2026-11-02 James：露出樓梯時連同樓梯上方 3F／4F 的牆（OH_Aud_Wall_3F_1/2/7/8、4F_4/5、Outer_3F/4F）與 L3_Floor_OH_Band 一起隱藏。 2026-11-02 第二輪：OH_Aud_Wall_4F_4 是整圈 4F 牆（含北側），按露出樓梯不再隱藏。 2026-11-03：露出樓梯一併隱藏 OH_Columns、OH_Column_Braces。",
+   "_toggles說明": "toggles：面板上的開關按鈕，按下（on）時隱藏 hide 裡的物件。歌劇院 2F 樓梯外側牆面會擋住樓梯，Fusion 拆成 OH_Aud_Wall_2F_StairOuter*（2026-10-30 James 第 6 點），按「露出樓梯」隱藏。 2026-11-02 James：露出樓梯時連同樓梯上方 3F／4F 的牆（OH_Aud_Wall_3F_1/2/7/8、4F_4/5、Outer_3F/4F）與 L3_Floor_OH_Band 一起隱藏。 2026-11-02 第二輪：OH_Aud_Wall_4F_4 是整圈 4F 牆（含北側），按露出樓梯不再隱藏。 2026-11-03：露出樓梯一併隱藏 OH_Columns、OH_Column_Braces。 2026-12-15 James：再隱藏 4F 觀眾席後方兩片大弧牆 OH_Aud_Wall_4F_1（西）、OH_Aud_Wall_4F（東）；西側弧牆（東側對應 4F_5）仍在整圈 OH_Aud_Wall_4F_4 裡，需 Fusion 拆出後再加入。",
    "toggles": [
     {
      "id": "stairWall",
@@ -25,6 +25,8 @@
       "=OH_Aud_Wall_3F_7",
       "=OH_Aud_Wall_3F_8",
       "=OH_Aud_Wall_4F_5",
+      "=OH_Aud_Wall_4F_1",
+      "=OH_Aud_Wall_4F",
       "=OH_Aud_Wall_Outer_3F",
       "=OH_Aud_Wall_Outer_4F",
       "^L3_Floor_OH_Band",
