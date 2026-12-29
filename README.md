@@ -14,6 +14,7 @@ model/nkca.glb      3D 模型（由 Fusion 360 匯出後壓縮）
 config/*.json       所有可調整的內容：模式、燈光、電梯、標籤、LED 貼圖、資訊卡、車輛路線、噴泉
 img/                LED 電視、舞台貼圖、地下停車場平面圖（見 img/README.md）
 tools/              模型匯出與壓縮工具
+seats/              獨立的廳院座椅展示頁，說明見 seats/README.md
 ```
 
 ## 更新模型（抽換檔案即可）
