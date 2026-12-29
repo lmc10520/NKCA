@@ -12,6 +12,12 @@
 <meta name="description" content="歌劇院、音樂廳、戲劇院、表演廳的 3D 座椅展示。非商業用途，僅供教育推廣使用。">
 <meta name="rights" content="非商業用途，僅供教育推廣使用。Non-commercial, for educational and outreach purposes only.">
 <meta name="theme-color" content="#000000">
+<script type="importmap">
+{ "imports": {
+  "three": "./three/three.module.min.js",
+  "three/addons/": "./three/addons/"
+} }
+</script>
 <link rel="modulepreload" href="hall-chair.js">
 <link rel="modulepreload" href="three/three.module.min.js">
 <link rel="modulepreload" href="three/addons/loaders/GLTFLoader.js">
@@ -213,12 +219,6 @@ html{--st:env(safe-area-inset-top,0px);--sl:env(safe-area-inset-left,0px);--sr:e
 </div>
 <div class="scene" role="group" aria-label="背景"><button type="button" value="wall">牆面</button><button type="button" value="plain">素色</button></div>
 <p class="note" role="status"></p>
-<script type="importmap">
-{ "imports": {
-  "three": "./three/three.module.min.js",
-  "three/addons/": "./three/addons/"
-} }
-</script>
 <script type="module" src="hall-chair.js"></script>
 <script type="module">customElements.get('hall-chair').shape = 'chair'; // 四廳共用一份外形</script>
 <script type="module">
