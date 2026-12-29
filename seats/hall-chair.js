@@ -1,9 +1,9 @@
 /*
- * 非官方網頁，非商業用途，僅供教育推廣使用，與場館官方無關。請勿將本網頁、3D 模型、布面圖樣或標誌用於商業用途。
- * Unofficial, non-commercial page for educational and outreach purposes only. Not affiliated with the venue. No commercial use of this page, its 3D models, fabric patterns or logo.
+ * 非官方網頁，非商業用途，僅供教育推廣使用，與場館官方無關。請勿將本網頁、3D 模型、布面或標誌用於商業用途。
+ * Unofficial, non-commercial page for educational and outreach purposes only. Not affiliated with the venue. No commercial use of this page, its 3D models, fabrics or logo.
  */
 /*
- * hall-chair.js  廳院座椅 3D 元件（第 11 版）
+ * hall-chair.js  廳院座椅 3D 元件（第 12 版）
  *
  * 放進網頁：
  *   <script type="module" src="hall-chair.js"></script>
@@ -17,7 +17,6 @@
  *
  * 屬性
  *   hall            OH／CH／PH／RH，也接受 opera／concert／playhouse／recital 或中文廳名
- *   pattern         布面圖樣：0 是預設的那一款，1 以後是 HallChair.patterns 裡列出的其他款；該廳沒有列出時維持預設
  *   floor           1F（預設）／2F／3F／4F，只有歌劇院有作用
  *   row             排號：顯示在左右扶手外側的圓牌。寫成 raw 也可以
  *   seat            座號：顯示在椅墊下方的圓牌
@@ -37,7 +36,8 @@
  * 滑鼠    左鍵拖曳旋轉；中鍵（或 Shift＋左鍵）拖曳平移，連按兩下中鍵回到中間，切換角度時也會回到中間；滾輪以游標處為中心縮放，見 immersive
  * 觸控    單指拖曳旋轉；雙指一起拖曳平移，張開或併攏縮放，最大 8 倍
  * 方法    toggleCushion()  lookAt('row'|'seat'|'top') 轉過去看號碼牌  resetView() 回到整張椅子
- *         turnTo({yaw,pitch,zoom})，例如 turnTo({ pitch: 88 }) 從上方俯視  preload('CH')  snapshot()
+ *         turnTo({yaw,pitch,zoom})，例如 turnTo({ pitch: 88 }) 從上方俯視  snapshot()
+ *         preload('CH') 先下載某一廳  prepare('CH') 下載後連貼圖也先送進顯示卡，換過去時不會頓
  *         toggleArmrest() 轉開或闔上可開式扶手；點扶手也可以
  * 事件    armrestchange  chairready  chairchange（開始換廳或換樓層，適合在這時一起換底色）  cushionchange  chairerror
  * 樣式    --chair-accent  --chair-on-accent  --chair-font  --chair-pick 選中的樓層  --chair-on-pick；::part(button)  ::part(hint)  ::part(floors)  ::part(floor)
@@ -79,6 +79,7 @@ const floorName = (v) => { const n = '一二三四'.indexOf(String(v ?? '').trim
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const ZOOM = [0.7, 8], NEAR = 3; // 縮放範圍；超過 NEAR 倍改用鏡頭放大，才不會鑽進椅子裡
 const rad = THREE.MathUtils.degToRad;
+const ROOMY = matchMedia('(hover: hover) and (pointer: fine)').matches; // 電腦：換過的廳留在顯示卡裡，再換回來時不用重新載入
 const HINT = matchMedia('(hover: hover) and (pointer: fine)').matches ? 'mouse' : 'hint'; // 用滑鼠時，提示多一句平移
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -139,9 +140,28 @@ const loadArm = () => (armJob ??= (async () => {
   return { geo, hardware, light, floor: await tex('floor_shadow'), hinge: gltf.scene.getObjectByName('Hinge').position.clone(), open: rad(node.userData.openDegrees) };
 })().catch((error) => { armJob = null; throw error; }));
 
+// 四廳共用的外形
+let shapeJob = null;
+const PARTS = ['Frame', 'Backrest', 'Plates', 'Cushion', 'SeatPan', 'SeatPlate', 'ArmLeft', 'ArmLeftPlate'];
+const loadShape = () => (shapeJob ??= (async () => {
+  const { scene } = await parse(await source(HallChair.shape));
+  return Object.fromEntries(PARTS.map((n) => [n, scene.getObjectByName(n).geometry]));
+})().catch((error) => { shapeJob = null; throw error; }));
+// 只放圖的廳院檔案
+async function loadLook(name, onProgress) {
+  const [gltf, geo] = await Promise.all([source(name, onProgress).then(parse), loadShape()]);
+  const names = gltf.parser.json.textures.map((t) => t.name);
+  const tex = (n, k = '') => gltf.parser.getDependency('texture', names.indexOf(n)).then((t) => { t.colorSpace = k; return t; });
+  const [wood, fabric, relief, light, travel] = await Promise.all([tex('wood', THREE.SRGBColorSpace), tex('fabric', THREE.SRGBColorSpace), tex('fabric_normal'), tex('light'), tex('light_travel')]);
+  light.channel = 1;
+  travel.generateMipmaps = false;
+  for (const t of [wood, fabric, relief, light]) t.anisotropy = 8;
+  return { set: { wood, fabric, relief, light, travel, parts: gltf.scene.getObjectByName('Chair').userData.fabricParts ?? null }, geo };
+}
+
 function loadHall(name, onProgress) {
   if (!cache.has(name)) {
-    const job = (async () => {
+    const job = HallChair.shape ? loadLook(name, onProgress) : (async () => {
       const gltf = await parse(await source(name, onProgress));
       const get = (n) => gltf.scene.getObjectByName(n);
       const wood = get('Frame').material;
@@ -151,7 +171,7 @@ function loadHall(name, onProgress) {
       set.travel.generateMipmaps = false;
       for (const t of [set.wood, set.fabric, set.relief, set.light]) t.anisotropy = 8;
       const geo = {};
-      for (const n of ['Frame', 'Backrest', 'Plates', 'Cushion', 'SeatPan', 'SeatPlate', 'ArmLeft', 'ArmLeftPlate']) geo[n] = get(n).geometry;
+      for (const n of PARTS) geo[n] = get(n).geometry;
       // 音樂廳與戲劇院的椅背、椅墊各有一塊布，上下排在同一張貼圖；其他廳共用同一塊。這裡先還原成同一種座標，換廳時才能共用幾何
       set.parts = get('Chair').userData.fabricParts ?? null;
       for (const [n, [from, size]] of Object.entries(set.parts ?? {})) {
@@ -414,21 +434,6 @@ const FLOOR = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAg
 const BACK = 1.15; // 牆面離椅子中心的距離，公尺
 const WALL = { width: (BACK * Math.PI * 2) / 2, height: 2.7 }; // 圖檔涵蓋的範圍；繞一圈剛好重複兩次，轉再多圈也看不到接縫
 const wallCache = new Map();
-// 其他布面圖樣：和模型裡的布面同樣的設定，只換圖
-const clothCache = new Map();
-const loadPattern = ({ image, relief }, set) => {
-  if (!clothCache.has(image)) {
-    const like = (url, from) => new THREE.TextureLoader().loadAsync(url).then((t) => {
-      for (const k of ['flipY', 'wrapS', 'wrapT', 'magFilter', 'minFilter', 'anisotropy', 'colorSpace', 'channel']) t[k] = from[k];
-      return t;
-    });
-    const job = Promise.all([like(image, set.fabric), like(relief, set.relief)]).then(([f, n]) => ({ fabric: f, relief: n }));
-    job.catch(() => clothCache.delete(image));
-    clothCache.set(image, job);
-    if (clothCache.size > 6) clothCache.delete(clothCache.keys().next().value); // 只留最近幾款，手機的記憶體才夠用
-  }
-  return clothCache.get(image);
-};
 const loadWall = (url) => {
   if (!wallCache.has(url)) {
     const job = new THREE.TextureLoader().loadAsync(url).then((t) => { t.wrapS = THREE.RepeatWrapping; t.anisotropy = 8; return t; });
@@ -511,15 +516,15 @@ button:focus-visible{outline:3px solid var(--_a);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){canvas,.hint{transition:none}}`;
 
 export class HallChair extends HTMLElement {
-  static observedAttributes = ['hall', 'pattern', 'floor', 'row', 'raw', 'seat', 'cushion', 'lang', 'yaw', 'pitch', 'zoom', 'auto-rotate', 'follow', 'wall', 'armrest'];
+  static observedAttributes = ['hall', 'floor', 'row', 'raw', 'seat', 'cushion', 'lang', 'yaw', 'pitch', 'zoom', 'auto-rotate', 'follow', 'wall', 'armrest'];
   /** 模型所在資料夾 */
   static base = new URL('./models/', import.meta.url).href;
   /** 選用：改由自己提供模型，{ opera: 網址 | ArrayBuffer | () => ArrayBuffer }；也可在載入這支程式前先設定 window.hallChairModels */
   static models = globalThis.hallChairModels ?? {};
   /** 各廳的牆面：{ opera: { image: '牆面圖檔', ground: '#地板色', edge: '#畫面上方兩角疊上的暗色，可省略' }, … }，搭配 wall 屬性使用 */
   static walls = {};
-  /** 每一廳的其他布面圖樣：{ opera: [{ image: 'patterns/opera-1.jpg', relief: 'patterns/opera-1-n.jpg' }, …] } */
-  static patterns = {};
+  /** 四廳共用的椅子外形檔名，例如 'chair'：各廳的檔案只放圖，總下載量較小。沒設定時，每一廳的檔案自帶外形 */
+  static shape = null;
 
   #hall = 'opera';
   #floor = '1F';
@@ -565,9 +570,6 @@ export class HallChair extends HTMLElement {
   /** 座號（椅墊下方） */
   get seat() { return this.#plateText('seat'); }
   set seat(v) { this.setAttribute('seat', v ?? ''); }
-  /** 布面圖樣：0 預設 */
-  get pattern() { const n = parseInt(this.getAttribute('pattern'), 10) || 0; return HallChair.patterns[this.#hall]?.[n - 1] ? n : 0; }
-  set pattern(n) { this.setAttribute('pattern', n || 0); }
   /** 椅墊：down 壓下、up 收起 */
   get cushion() { return this.#fold.to ? 'up' : 'down'; }
   set cushion(v) { this.setAttribute('cushion', v === 'up' ? 'up' : 'down'); }
@@ -608,6 +610,15 @@ export class HallChair extends HTMLElement {
     if (this.hasAttribute('wall') && HallChair.walls[h]) loadWall(HallChair.walls[h].image).catch(() => {});
     return loadHall(h).then(() => h);
   }
+  async prepare(v) {
+    const h = await this.preload(v);
+    const { set } = await loadHall(h);
+    for (const t of [set.wood, set.fabric, set.relief, set.light, set.travel]) { // 一格畫面送一張，不影響正在進行的動畫
+      await new Promise((ok) => requestAnimationFrame(ok));
+      this.#three?.renderer.initTexture(t);
+    }
+    return h;
+  }
   /** 目前畫面存成圖片（data URL） */
   snapshot(type = 'image/png', quality) { this.#draw(); return this.#three.renderer.domElement.toDataURL(type, quality); }
 
@@ -618,8 +629,6 @@ export class HallChair extends HTMLElement {
       if (!h) { console.warn(`<hall-chair> 沒有這個廳：${v}`); return; }
       this.#hall = h;
       this.#label();
-      if (this.#three) this.#show();
-    } else if (name === 'pattern') {
       if (this.#three) this.#show();
     } else if (name === 'auto-rotate') {
       if (v !== null) this.#rest = 0; // 加上這個屬性就馬上開始轉
@@ -778,8 +787,8 @@ export class HallChair extends HTMLElement {
   }
 
   async #show() {
-    const want = { hall: this.#hall, floor: this.floor, pattern: this.pattern };
-    const same = (o) => o && o.hall === want.hall && o.floor === want.floor && o.pattern === want.pattern;
+    const want = { hall: this.#hall, floor: this.floor };
+    const same = (o) => o && o.hall === want.hall && o.floor === want.floor;
     const token = ++this.#token;
     if (same(this.#wipe?.next ?? this.#shown)) { this.#busy(false); return; }
     this.$.load.classList.remove('bad');
@@ -790,13 +799,12 @@ export class HallChair extends HTMLElement {
       const wait = setTimeout(() => { if (token === this.#token) this.#busy(true); }, 350); // 換廳時網路較慢才提示
       let model;
       try { model = await loadHall(want.hall, (p) => { this.$.bar.style.width = `${p * 100}%`; }); } finally { clearTimeout(wait); }
-      const cloth = want.pattern ? await loadPattern(HallChair.patterns[want.hall][want.pattern - 1], model.set).catch(() => null) : null; // 讀不到時用預設的布面
       if (token !== this.#token || !this.#three) return;
       this.#busy(false);
       if (first) await this.#paintWall(true); // 牆面和椅子一起出現
       if (token !== this.#token || !this.#three) return;
       if (this.#wipe) this.#commit();
-      const next = { ...want, set: cloth ? { ...model.set, ...cloth } : model.set };
+      const next = { ...want, set: model.set };
       const T = this.#three;
       if (first) this.#assemble(model.geo);
       if (first || calm()) this.#put(next);
@@ -814,7 +822,7 @@ export class HallChair extends HTMLElement {
       if (!first) this.#paintWall();
       this.#resize();
       this.#wake();
-      const detail = { ...HALLS[want.hall], hall: want.hall, floor: want.floor, pattern: want.pattern, ...(want.floor ? { accent: FLOORS[want.floor].accent } : {}) };
+      const detail = { ...HALLS[want.hall], hall: want.hall, floor: want.floor, ...(want.floor ? { accent: FLOORS[want.floor].accent } : {}) };
       if (first) {
         T.free = T.room;
         this.#draw();
@@ -890,8 +898,7 @@ export class HallChair extends HTMLElement {
     this.#wipe = null;
     this.#three.plates.reverse();
     this.#put(next);
-    const kept = Object.values(next.set);
-    if (before) for (const k of ['wood', 'fabric', 'relief', 'light', 'travel']) if (!kept.includes(before[k])) before[k].dispose(); // 釋放上一廳的顯示記憶體，再換回來時會自動重新載入
+    if (!ROOMY && before && before !== next.set) [before.wood, before.fabric, before.relief, before.light, before.travel].forEach((t) => t.dispose()); // 釋放上一廳的顯示記憶體，再換回來時會自動重新載入
   }
   #assemble(geo) {
     const T = this.#three;

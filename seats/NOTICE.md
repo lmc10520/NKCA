@@ -1,7 +1,7 @@
 # 使用聲明 / Notice
 
-非官方網頁，非商業用途，僅供教育推廣使用，與場館官方無關。請勿將本網頁、3D 模型、布面圖樣或標誌用於商業用途。
-Unofficial, non-commercial page for educational and outreach purposes only. Not affiliated with the venue. No commercial use of this page, its 3D models, fabric patterns or logo.
+非官方網頁，非商業用途，僅供教育推廣使用，與場館官方無關。請勿將本網頁、3D 模型、布面或標誌用於商業用途。
+Unofficial, non-commercial page for educational and outreach purposes only. Not affiliated with the venue. No commercial use of this page, its 3D models, fabrics or logo.
 
 ## 第三方程式與字型
 
