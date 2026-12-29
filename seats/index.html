@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
-  非官方網頁，非商業用途，僅供教育推廣使用，與場館官方無關。請勿將本網頁、3D 模型、布面圖樣或標誌用於商業用途。
-  Unofficial, non-commercial page for educational and outreach purposes only. Not affiliated with the venue. No commercial use of this page, its 3D models, fabric patterns or logo.
+  非官方網頁，非商業用途，僅供教育推廣使用，與場館官方無關。請勿將本網頁、3D 模型、布面或標誌用於商業用途。
+  Unofficial, non-commercial page for educational and outreach purposes only. Not affiliated with the venue. No commercial use of this page, its 3D models, fabrics or logo.
   使用的第三方程式與字型見 NOTICE.md
 -->
 <html lang="zh-Hant" data-hall="opera">
@@ -12,6 +12,18 @@
 <meta name="description" content="歌劇院、音樂廳、戲劇院、表演廳的 3D 座椅展示。非商業用途，僅供教育推廣使用。">
 <meta name="rights" content="非商業用途，僅供教育推廣使用。Non-commercial, for educational and outreach purposes only.">
 <meta name="theme-color" content="#000000">
+<link rel="modulepreload" href="hall-chair.js">
+<link rel="modulepreload" href="three/three.module.min.js">
+<link rel="modulepreload" href="three/addons/loaders/GLTFLoader.js">
+<link rel="modulepreload" href="three/addons/utils/BufferGeometryUtils.js">
+<link rel="preload" as="fetch" crossorigin href="models/chair.glb">
+<script>
+// 第一張椅子先下載：網址有指定廳院時（例如 #concert）就先載那一廳
+{
+  const hall = ['concert', 'playhouse', 'recital'].find((h) => location.hash === `#${h}`) || 'opera';
+  document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'fetch', crossOrigin: 'anonymous', href: `models/${hall}.glb` }));
+}
+</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -208,6 +220,7 @@ html{--st:env(safe-area-inset-top,0px);--sl:env(safe-area-inset-left,0px);--sr:e
 } }
 </script>
 <script type="module" src="hall-chair.js"></script>
+<script type="module">customElements.get('hall-chair').shape = 'chair'; // 四廳共用一份外形</script>
 <script type="module">
 {
   const chair = document.querySelector('hall-chair');
@@ -218,23 +231,7 @@ html{--st:env(safe-area-inset-top,0px);--sl:env(safe-area-inset-left,0px);--sr:e
   // 點布面換廳
   const halls = [...document.querySelectorAll('.halls button')];
   const names = halls.map((b) => b.dataset.hall);
-  // 布面圖樣：歌劇院、音樂廳、戲劇院各 8 款（預設 1 款＋patterns/ 裡 7 款），表演廳是素面。每次換廳就換一款，全部出現過才會重複
-  const PATTERNS = { opera: 7, concert: 7, playhouse: 7 };
-  customElements.get('hall-chair').patterns = Object.fromEntries(Object.entries(PATTERNS).map(([hall, n]) => [hall, Array.from({ length: n }, (_, i) => ({ image: `patterns/${hall}-${i + 1}.jpg`, relief: `patterns/${hall}-${i + 1}-n.jpg` }))]));
-  const decks = {};
-  const last = {};
-  const deal = (hall) => {
-    if (!PATTERNS[hall]) return 0;
-    let deck = decks[hall];
-    if (!deck?.length) {
-      deck = decks[hall] = Array.from({ length: PATTERNS[hall] + 1 }, (_, i) => i);
-      for (let i = deck.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [deck[i], deck[k]] = [deck[k], deck[i]]; }
-      if (deck.at(-1) === last[hall]) deck.reverse(); // 同一款不連續出現
-    }
-    return (last[hall] = deck.pop());
-  };
   const select = (hall) => {
-    chair.pattern = deal(hall);
     if (hall !== chair.hall) halls.find((b) => b.dataset.hall === hall).classList.add('wait'); // 還在下載時，布面會輕輕閃動
     chair.hall = hall;
     for (const b of halls) b.setAttribute('aria-pressed', b.dataset.hall === hall);
@@ -385,6 +382,7 @@ html{--st:env(safe-area-inset-top,0px);--sl:env(safe-area-inset-left,0px);--sr:e
     if (document.hidden || document.querySelector('.halls .wait')) return; // 還在下載時先不換
     select(names[(names.indexOf(chair.hall) + 1) % names.length]);
   };
+  const ready = () => setTimeout(() => { if (showing()) chair.prepare(names[(names.indexOf(chair.hall) + 1) % names.length]).catch(() => {}); }, 3000); // 換過去之前先準備好，才不會頓
   const show = () => {
     clearTimeout(resume);
     if (showing() || matchMedia('(prefers-reduced-motion:reduce)').matches) return; // 系統設定「減少動態效果」時不自動播放
@@ -394,7 +392,8 @@ html{--st:env(safe-area-inset-top,0px);--sl:env(safe-area-inset-left,0px);--sr:e
     chair.removeAttribute('follow');
     chair.turnTo({ pitch: 20, zoom: 1 });
     chair.setAttribute('auto-rotate', '10'); // 每秒 10 度
-    shift = setInterval(change, EVERY);
+    shift = setInterval(() => { change(); ready(); }, EVERY);
+    ready();
   };
   const pause = () => {
     clearInterval(shift);
@@ -406,24 +405,23 @@ html{--st:env(safe-area-inset-top,0px);--sl:env(safe-area-inset-left,0px);--sr:e
   for (const type of ['pointerdown', 'keydown', 'wheel']) addEventListener(type, pause, { capture: true, passive: true });
   chair.addEventListener('chairready', () => { if (!resume) show(); }, { once: true });
 
-  // 離線瀏覽：第一次連網開啟時，把整個網站存進裝置
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-    const fresh = !navigator.serviceWorker.controller;
-    navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => {
-      if (!fresh) return;
-      const note = document.querySelector('.note');
-      note.textContent = '已可離線瀏覽';
-      note.classList.add('on');
-      setTimeout(() => note.classList.remove('on'), 5000);
-    }).catch(() => {}); // 存不進去時，網頁仍可連網使用
-  }
-
   // 第一次出現時：先從上方看頂端，再降到斜前方，然後壓下椅墊
   chair.addEventListener('pointerdown', use);
   chair.addEventListener('chairready', async () => {
     setTimeout(() => { if (!touched) chair.cushion = 'down'; }, 1900);
     setTimeout(() => chair.classList.add('used'), 9000);
     if (!navigator.connection?.saveData) for (const hall of names) await chair.preload(hall).catch(() => {}); // 依序先載好其他廳，按下去就能立刻換
+    // 離線瀏覽：椅子都載好之後，才把整個網站存進裝置，不和畫面搶網路
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      const fresh = !navigator.serviceWorker.controller;
+      navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => {
+        if (!fresh) return;
+        const note = document.querySelector('.note');
+        note.textContent = '已可離線瀏覽';
+        note.classList.add('on');
+        setTimeout(() => note.classList.remove('on'), 5000);
+      }).catch(() => {}); // 存不進去時，網頁仍可連網使用
+    }
   }, { once: true });
 }
 </script>
