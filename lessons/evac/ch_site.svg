@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40000 28000" width="4000" height="2800">
+<!-- 由 tools/evac_lessons.py 產生；模型範圍 -4000,2000,36000,30000（cm，北朝上） -->
+<circle cx="17600" cy="13300" r="7920" fill="none" stroke="#9aa0a6" stroke-width="396" stroke-dasharray="1267 634"/>
+<circle cx="10300" cy="15000" r="7216" fill="none" stroke="#9aa0a6" stroke-width="361" stroke-dasharray="1155 577"/>
+<circle cx="25200" cy="9900" r="4928" fill="none" stroke="#9aa0a6" stroke-width="246" stroke-dasharray="788 394"/>
+<circle cx="24900" cy="17500" r="7296" fill="none" stroke="#c9a400" stroke-width="365" stroke-dasharray="1167 584"/>
+<polyline points="24900,17500 30285,20935" fill="none" stroke="#ffffff" stroke-width="307" stroke-linejoin="round" stroke-linecap="round" opacity=".55" stroke-dasharray="422 268"/>
+<polyline points="24900,17500 30285,20935" fill="none" stroke="#c9a400" stroke-width="192" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="422 268"/>
+<polygon points="30700,21200 30087,21158 30403,20661" fill="#c9a400" stroke="#ffffff" stroke-width="58" stroke-linejoin="round"/>
+<circle cx="30700" cy="21200" r="2055" fill="rgba(0,160,80,.16)" stroke="#00a050" stroke-width="130" stroke-dasharray="541 324"/>
+<circle cx="30700" cy="21200" r="1082" fill="#00a050" stroke="#fff" stroke-width="151"/>
+<text x="30700" y="21654" font-size="1298" fill="#fff" text-anchor="middle" font-weight="700" font-family="Roboto, sans-serif">2</text>
+<rect x="27811" y="23405" width="5778" height="998" rx="499" fill="#00a050" stroke="#fff" stroke-width="75"/>
+<text x="30700" y="24129" font-size="624" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">集合點 2　東南側</text>
+</svg>

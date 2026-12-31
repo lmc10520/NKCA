@@ -309,6 +309,10 @@ body.welcome #soundHint{display:none!important}
 .screenLayer.on{opacity:1}
 #presText .pt img{display:block;max-width:100%;max-height:40vh;margin:8px 0 2px;border-radius:12px}
 #presText h1:empty,#presText h2:empty,#presText .pt:empty{display:none}
+#presText{max-height:calc(100dvh - 190px);overflow-y:auto;overscroll-behavior:contain}
+#presText .presLinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#presText .presLinks button{height:40px;padding:0 18px;border-radius:999px;background:var(--tonal);color:var(--primary);font:inherit;font-weight:500}
+#presText .presLinks button:hover{background:var(--surface-2)}
 
 @media (max-width:720px){
   .seg{top:68px} .seg button{height:36px;padding:0 12px;font-size:13px}

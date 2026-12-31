@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 13500 12000" width="1350" height="1200">
+<!-- 由 tools/evac_lessons.py 產生；模型範圍 12500,16000,26000,28000（cm，北朝上） -->
+<line x1="6900" y1="9340" x2="6200" y2="10140" stroke="#1f6f43" stroke-width="34"/>
+<circle cx="6900" cy="9340" r="88" fill="#1f6f43" stroke="#fff" stroke-width="29"/>
+<rect x="5664" y="9972" width="1071" height="336" rx="168" fill="#1f6f43" stroke="#fff" stroke-width="25"/>
+<text x="6200" y="10216" font-size="210" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">主收票口</text>
+<line x1="7300" y1="6500" x2="7900" y2="5800" stroke="#1f6f43" stroke-width="34"/>
+<circle cx="7300" cy="6500" r="88" fill="#1f6f43" stroke="#fff" stroke-width="29"/>
+<rect x="7574" y="5632" width="651" height="336" rx="168" fill="#1f6f43" stroke="#fff" stroke-width="25"/>
+<text x="7900" y="5876" font-size="210" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">北口</text>
+<polyline points="8400,8700 7358,9255" fill="none" stroke="#5c4300" stroke-width="112" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/>
+<polyline points="8400,8700 7358,9255" fill="none" stroke="#f2b400" stroke-width="70" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="7200,9340 7322,9152 7423,9342" fill="#f2b400" stroke="#5c4300" stroke-width="21" stroke-linejoin="round"/>
+<polyline points="8400,7400 7641,6810" fill="none" stroke="#5c4300" stroke-width="112" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/>
+<polyline points="8400,7400 7641,6810" fill="none" stroke="#f2b400" stroke-width="70" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="7500,6700 7721,6735 7589,6905" fill="#f2b400" stroke="#5c4300" stroke-width="21" stroke-linejoin="round"/>
+<polyline points="6500,9340 5800,9300 5800,4600 3138,2413" fill="none" stroke="#5c4300" stroke-width="112" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/>
+<polyline points="6500,9340 5800,9300 5800,4600 3138,2413" fill="none" stroke="#f2b400" stroke-width="70" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="3000,2300 3220,2341 3083,2507" fill="#f2b400" stroke="#5c4300" stroke-width="21" stroke-linejoin="round"/>
+<polyline points="7200,6300 6800,4500 3146,1903" fill="none" stroke="#5c4300" stroke-width="112" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/>
+<polyline points="7200,6300 6800,4500 3146,1903" fill="none" stroke="#f2b400" stroke-width="70" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="3000,1800 3222,1826 3098,2001" fill="#f2b400" stroke="#5c4300" stroke-width="21" stroke-linejoin="round"/>
+<circle cx="2100" cy="2000" r="988" fill="rgba(0,160,80,.16)" stroke="#00a050" stroke-width="62" stroke-dasharray="260 156"/>
+<circle cx="2100" cy="2000" r="520" fill="#00a050" stroke="#fff" stroke-width="73"/>
+<text x="2100" y="2218" font-size="624" fill="#fff" text-anchor="middle" font-weight="700" font-family="Roboto, sans-serif">1</text>
+<rect x="861" y="3060" width="2478" height="480" rx="240" fill="#00a050" stroke="#fff" stroke-width="36"/>
+<text x="2100" y="3408" font-size="300" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">集合點 1　北側</text>
+</svg>
