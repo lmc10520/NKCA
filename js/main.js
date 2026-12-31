@@ -24,6 +24,7 @@ import { Context } from './context.js';
 import { Section } from './section.js';
 import { HIGH, quality, qualityPref, setQualityPref, TONE, FinalPass, AdaptiveRes } from './look.js';
 import { applyFinishes } from './finishes.js';
+import { edgeCleaner } from './edgeclean.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -703,9 +704,17 @@ let edgesBuilt = false;
 function buildEdges() {
   if (edgesBuilt) return; edgesBuilt = true;
   const skip = new RegExp(site.edgeSkip || '^Site_Fountain_(LED|Nozzles)');   // 太細碎、看不出來的物件不畫線
+  // 屋面、天花這類由多個實體拼成的大曲面：接縫和減面留下的細摺角不是真的邊，不畫（js/edgeclean.js）
+  const smoothRe = site.edgeSmooth === false ? null : new RegExp(site.edgeSmooth || '^(Roof_|Plaza_Ceiling$)');
+  const smooth = smoothRe ? model.meshes.filter((m) => smoothRe.test(m.userData.fname)) : [];
+  const lookOf = (m) => (m.userData.origMaterial || m.material);
+  const clean = smooth.length ? edgeCleaner(smooth, { sameLook: (x, y) => lookOf(x) === lookOf(y) || lookOf(x).color.equals(lookOf(y).color) }) : null;
+  const smoothSet = new Set(smooth);
   for (const m of model.meshes) {
     if (skip.test(m.userData.fname)) continue;
-    const g = new LineSegmentsGeometry().fromEdgesGeometry(new THREE.EdgesGeometry(m.geometry, 40));
+    const eg = new THREE.EdgesGeometry(m.geometry, 40);
+    const g = new LineSegmentsGeometry();
+    if (clean && smoothSet.has(m)) g.setPositions(clean(m, eg)); else g.fromEdgesGeometry(eg);
     const ls = new LineSegments2(g, m.userData.isGround ? (isCut(m) ? groundEdgeCutMat : groundEdgeMat) : edgeMat);
     ls.visible = false; ls.raycast = () => {}; ls.frustumCulled = false; m.add(ls); m.userData.edges = ls;
     ls.matrixAutoUpdate = false;
