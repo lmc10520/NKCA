@@ -1011,6 +1011,7 @@ function flyTo(pos, target, ms = 1600) {
 //   @svg 檔名.svg       ← 平面圖層（逃生動線等），貼在模型平面上；可加範圍 x0,y0,x1,y1、z=高度(cm)、depth（被建築遮住）
 //   @screen 檔名.svg    ← 畫面圖層：疊在這一頁的畫面上（任意視角），底圖用「下載目前畫面底圖」
 //   @img 檔名.jpg       ← 文字框裡的圖片
+//   @course 代碼 文字   ← 文字框裡的按鈕，按下開啟另一份教材（例如逃生演練目錄連到各廳院）
 //   // 註記            ← 不顯示（頁次、提醒）
 // 檔名是相對於 txt 所在的資料夾。文字只在這次簡報顯示，不會存在瀏覽器裡。
 function snapshotCode() {
@@ -1040,8 +1041,10 @@ function parseDeck(txt, resolve = (f) => f) {
   for (const raw of txt.split(/\r?\n/)) {
     const line = raw.trim();
     const m = line.match(/^NKCA1:([A-Za-z0-9+/=]+)/);
-    if (m) { const s = decode(m[1]); if (s) { cur = { ...s, h1: '', h2: '', p: [], svg: [], img: [], screen: [] }; cues.push(cur); } continue; }
+    if (m) { const s = decode(m[1]); if (s) { cur = { ...s, h1: '', h2: '', p: [], svg: [], img: [], screen: [], links: [] }; cues.push(cur); } continue; }
     if (!cur || !line || line.startsWith('//')) continue;
+    const ln = line.match(/^@course\s+(\S+)\s*(.*)$/i);
+    if (ln) { cur.links.push({ code: ln[1], text: ln[2].trim() || ln[1] }); continue; }
     const at = line.match(/^@(svg|img|screen)\s+(.+)$/i);
     if (at) {
       const parts = at[2].trim().split(/\s+/), file = parts.shift(), kind = at[1].toLowerCase();
@@ -1079,11 +1082,13 @@ $('presFile').onchange = async (e) => {
   if (missing.size) toast(`沒有選到這些檔案：${[...missing].join('、')}（請和 txt 一起選取）`, 5000);
 };
 // 教學代碼：讀取 GitHub 上的 lessons/代碼/代碼.txt（圖片放同一個資料夾）；也相容舊的 lessons/代碼.txt
+// 代碼有「-」時也找前段的資料夾：evac-oh → lessons/evac/evac-oh.txt（同一門課的各單元放在一起、共用圖檔）
 const cleanCode = (c) => String(c || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
 async function loadCourse(raw) {
   const code = cleanCode(raw);
   if (!code) return false;
-  for (const dir of [`lessons/${code}/`, 'lessons/']) {
+  const group = code.includes('-') ? [`lessons/${code.split('-')[0]}/`] : [];
+  for (const dir of [...group, `lessons/${code}/`, 'lessons/']) {
     try {
       const r = await fetch(`${dir}${code}.txt`, { cache: 'no-cache' });
       if (!r.ok) continue;
@@ -1127,7 +1132,7 @@ function startCues(cues) {
   goCue(0);
 }
 function showPresText(s) {
-  const box = $('presText'), has = s.h1 || s.h2 || s.p.length || s.img.length;
+  const box = $('presText'), links = s.links || [], has = s.h1 || s.h2 || s.p.length || s.img.length || links.length;
   box.classList.add('fade');
   setTimeout(() => {
     box.querySelector('h1').textContent = s.h1 || '';
@@ -1135,6 +1140,16 @@ function showPresText(s) {
     const pt = box.querySelector('.pt'); pt.replaceChildren();
     for (const t of s.p) { const p = document.createElement('p'); p.textContent = t; pt.appendChild(p); }
     for (const src of s.img) { const im = document.createElement('img'); im.src = src; im.alt = ''; pt.appendChild(im); }
+    if (links.length) {
+      const row = document.createElement('div'); row.className = 'presLinks';
+      for (const L of links) {
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = L.text;
+        b.onclick = () => loadCourse(L.code);
+        row.appendChild(b);
+      }
+      pt.appendChild(row);
+    }
+    box.scrollTop = 0;
     box.classList.toggle('hidden', !has);
     requestAnimationFrame(() => box.classList.remove('fade'));
   }, 250);

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 15000 16500" width="1500" height="1650">
+<!-- 由 tools/evac_lessons.py 產生；模型範圍 6500,11500,21500,28000（cm，北朝上） -->
+<line x1="4335" y1="11000" x2="3435" y2="10300" stroke="#e0261b" stroke-width="32"/>
+<circle cx="4335" cy="11000" r="84" fill="#e0261b" stroke="#fff" stroke-width="28"/>
+<rect x="2825" y="10140" width="1220" height="320" rx="160" fill="#e0261b" stroke="#fff" stroke-width="24"/>
+<text x="3435" y="10372" font-size="200" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">西側逃生梯</text>
+<line x1="9395" y1="10532" x2="9895" y2="9632" stroke="#e0261b" stroke-width="32"/>
+<circle cx="9395" cy="10532" r="84" fill="#e0261b" stroke="#fff" stroke-width="28"/>
+<rect x="9285" y="9472" width="1220" height="320" rx="160" fill="#e0261b" stroke="#fff" stroke-width="24"/>
+<text x="9895" y="9704" font-size="200" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">東側逃生梯</text>
+<line x1="3260" y1="10870" x2="2860" y2="11520" stroke="#1f6f43" stroke-width="34"/>
+<circle cx="3260" cy="10870" r="88" fill="#1f6f43" stroke="#fff" stroke-width="29"/>
+<rect x="2220" y="11352" width="1281" height="336" rx="168" fill="#1f6f43" stroke="#fff" stroke-width="25"/>
+<text x="2860" y="11596" font-size="210" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">西口收票口</text>
+<line x1="10830" y1="11100" x2="11230" y2="11750" stroke="#1f6f43" stroke-width="34"/>
+<circle cx="10830" cy="11100" r="88" fill="#1f6f43" stroke="#fff" stroke-width="29"/>
+<rect x="10590" y="11582" width="1281" height="336" rx="168" fill="#1f6f43" stroke="#fff" stroke-width="25"/>
+<text x="11230" y="11826" font-size="210" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">東口收票口</text>
+<polyline points="5300,13400 4100,12100 3590,11080" fill="none" stroke="#5c4300" stroke-width="112" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/>
+<polyline points="5300,13400 4100,12100 3590,11080" fill="none" stroke="#f2b400" stroke-width="70" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="3510,10920 3693,11047 3501,11143" fill="#f2b400" stroke="#5c4300" stroke-width="21" stroke-linejoin="round"/>
+<polyline points="8900,13400 10200,12200 10519,11318" fill="none" stroke="#5c4300" stroke-width="112" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/>
+<polyline points="8900,13400 10200,12200 10519,11318" fill="none" stroke="#f2b400" stroke-width="70" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="10580,11150 10614,11371 10412,11298" fill="#f2b400" stroke="#5c4300" stroke-width="21" stroke-linejoin="round"/>
+<polyline points="3060,10870 2700,10500 2700,4600 7040,2381" fill="none" stroke="#5c4300" stroke-width="112" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/>
+<polyline points="3060,10870 2700,10500 2700,4600 7040,2381" fill="none" stroke="#f2b400" stroke-width="70" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="7200,2300 7073,2485 6976,2293" fill="#f2b400" stroke="#5c4300" stroke-width="21" stroke-linejoin="round"/>
+<polyline points="11030,11100 11800,10600 11800,4600 9138,2413" fill="none" stroke="#5c4300" stroke-width="112" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/>
+<polyline points="11030,11100 11800,10600 11800,4600 9138,2413" fill="none" stroke="#f2b400" stroke-width="70" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="9000,2300 9220,2341 9083,2507" fill="#f2b400" stroke="#5c4300" stroke-width="21" stroke-linejoin="round"/>
+<circle cx="8100" cy="2000" r="988" fill="rgba(0,160,80,.16)" stroke="#00a050" stroke-width="62" stroke-dasharray="260 156"/>
+<circle cx="8100" cy="2000" r="520" fill="#00a050" stroke="#fff" stroke-width="73"/>
+<text x="8100" y="2218" font-size="624" fill="#fff" text-anchor="middle" font-weight="700" font-family="Roboto, sans-serif">1</text>
+<rect x="6861" y="3060" width="2478" height="480" rx="240" fill="#00a050" stroke="#fff" stroke-width="36"/>
+<text x="8100" y="3408" font-size="300" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">集合點 1　北側</text>
+</svg>

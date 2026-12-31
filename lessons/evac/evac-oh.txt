@@ -1,0 +1,88 @@
+// 逃生演練：歌劇院（網址 ?course=evac-oh）。由 tools/evac_lessons.py 產生
+
+NKCA1:eyJ2IjoyLCJjIjpbMTUwMDAsLTQ1MDAsMjYwMDBdLCJ0IjpbMTUwMDAsMTUyMDAsMF0sIm0iOiJwbGF6YSIsImgiOnsiT0giOiIxRiIsIkNIIjoiMUYiLCJSSCI6IjFGIiwiUEgiOiIxRiJ9LCJ1aSI6eyJsYWJlbHMiOnRydWUsImNsb2NrIjpmYWxzZSwid2VhdGhlciI6ZmFsc2UsInRyYWZmaWMiOmZhbHNlLCJmZXN0aXZhbCI6ZmFsc2UsImVzY2FwZSI6dHJ1ZX0sInN0eWxlIjoiY29sb3JsaW5lIiwibHciOjYsInByb2oiOiJwZXJzcCIsInRvZCI6NjAwLCJjYXJkIjpudWxsfQ==
+# 歌劇院　OH
+## 認識位置與集合點
+集合點：① 北側
+出口樓層：2 樓大廳東、西口收票口
+輪椅席：1 樓 14 位
+@svg oh_site.svg
+
+NKCA1:eyJ2IjoyLCJjIjpbODcyOSw2MzQyLDg2NDldLCJ0IjpbMTIyNTQsMTYwMjcsMF0sIm0iOiJwbGF6YSIsImgiOnsiT0giOiIxRiIsIkNIIjoiMUYiLCJSSCI6IjFGIiwiUEgiOiIxRiJ9LCJ1aSI6eyJsYWJlbHMiOnRydWUsImNsb2NrIjpmYWxzZSwid2VhdGhlciI6ZmFsc2UsInRyYWZmaWMiOmZhbHNlLCJmZXN0aXZhbCI6ZmFsc2UsImVzY2FwZSI6dHJ1ZX0sInN0eWxlIjoiY29sb3JsaW5lIiwibHciOjYsInByb2oiOiJwZXJzcCIsInRvZCI6NjAwLCJjYXJkIjpudWxsfQ==
+# 歌劇院路線總表
+## 05 四廳院逃生路線
+4 樓：17、19 號門 → 西側逃生梯下 2 樓西口；18、20 號門 → 逃生梯下 3 樓，再走前方逃生梯下 2 樓東口
+3 樓：11、13、15 號門 → 西側逃生梯（11 號門旁）下 2 樓西口；12、14、16 號門 → 逃生梯（12 號門旁）下 2 樓東口
+3 樓夾層：9 號門往下到 2 樓大廳西口；10 號門往下到東口
+2 樓大廳：5、7 號門往西口收票口；6、8 號門往東口收票口
+2 樓夾層、1 樓：1、3 號門往上到 2 樓大廳西口；2、4 號門往上到東口
+輪椅席 14 位（1 樓）：1 號門到營運辦公室（西）、2 號門到演職員出入口（東）
+B2：夥伴出 B2 收票口，往左前方逃生門逃生
+圖例：紅色＝逃生梯（模型已切到逃生狀態）、黃色箭頭＝觀眾動線、藍色虛線＝輪椅動線、綠色＝戶外集合點。
+
+NKCA1:eyJ2IjoyLCJjIjpbOTk2Niw5MzQ2LDEwOTIwXSwidCI6WzEyNDMwLDE2MTE1LDE3MDBdLCJtIjoicGxhemEiLCJoIjp7Ik9IIjoiNEYiLCJDSCI6IjFGIiwiUkgiOiIxRiIsIlBIIjoiMUYifSwidWkiOnsibGFiZWxzIjp0cnVlLCJjbG9jayI6ZmFsc2UsIndlYXRoZXIiOmZhbHNlLCJ0cmFmZmljIjpmYWxzZSwiZmVzdGl2YWwiOmZhbHNlLCJlc2NhcGUiOnRydWV9LCJzdHlsZSI6ImNvbG9ybGluZSIsImx3Ijo2LCJwcm9qIjoicGVyc3AiLCJ0b2QiOjYwMCwiY2FyZCI6bnVsbH0=
+# 歌劇院 4 樓
+## 05 四廳院逃生路線　歌劇院
+17、19 號門：由西側逃生梯往下至 2 樓，西口收票口。
+18、20 號門：由逃生梯往下至 3 樓，再走前方逃生梯往下到 2 樓，東口收票口。
+引導觀眾向下移動，留意視線死角。
+@svg oh_4f.svg 6500,11500,21500,28000 z=1850
+
+NKCA1:eyJ2IjoyLCJjIjpbOTk2Niw5MzQ2LDEwMzIwXSwidCI6WzEyNDMwLDE2MTE1LDExMDBdLCJtIjoicGxhemEiLCJoIjp7Ik9IIjoiM0YiLCJDSCI6IjFGIiwiUkgiOiIxRiIsIlBIIjoiMUYifSwidWkiOnsibGFiZWxzIjp0cnVlLCJjbG9jayI6ZmFsc2UsIndlYXRoZXIiOmZhbHNlLCJ0cmFmZmljIjpmYWxzZSwiZmVzdGl2YWwiOmZhbHNlLCJlc2NhcGUiOnRydWV9LCJzdHlsZSI6ImNvbG9ybGluZSIsImx3Ijo2LCJwcm9qIjoicGVyc3AiLCJ0b2QiOjYwMCwiY2FyZCI6bnVsbH0=
+# 歌劇院 3 樓
+## 05 四廳院逃生路線　歌劇院
+11、13、15 號門：由西側逃生梯（11 號門旁）往下至 2 樓，西口收票口。
+12、14、16 號門：由逃生梯（12 號門旁）往下至 2 樓，東口收票口。
+引導觀眾向下移動，留意視線死角；西側逃生梯也可以逃。
+@svg oh_3f.svg 6500,11500,21500,28000 z=1250
+
+NKCA1:eyJ2IjoyLCJjIjpbOTc1Miw4NzU4LDk0OTVdLCJ0IjpbMTI0MzAsMTYxMTUsODAwXSwibSI6InBsYXphIiwiaCI6eyJPSCI6IjNGIiwiQ0giOiIxRiIsIlJIIjoiMUYiLCJQSCI6IjFGIn0sInVpIjp7ImxhYmVscyI6dHJ1ZSwiY2xvY2siOmZhbHNlLCJ3ZWF0aGVyIjpmYWxzZSwidHJhZmZpYyI6ZmFsc2UsImZlc3RpdmFsIjpmYWxzZSwiZXNjYXBlIjp0cnVlfSwic3R5bGUiOiJjb2xvcmxpbmUiLCJsdyI6NiwicHJvaiI6InBlcnNwIiwidG9kIjo2MDAsImNhcmQiOm51bGx9
+# 歌劇院 3 樓夾層
+## 05 四廳院逃生路線　歌劇院
+9 號門往下至 2 樓大廳，西口收票口。
+10 號門往下至 2 樓大廳，東口收票口。
+9、10 號門的觀眾往下，從 2 樓逃生。
+@svg oh_3m.svg 6500,11500,21500,28000 z=950
+
+NKCA1:eyJ2IjoyLCJjIjpbNzgyNSw4NTE1LDE2NDczXSwidCI6WzExNjUwLDE5MDI1LDUwMF0sIm0iOiJwbGF6YSIsImgiOnsiT0giOiIyRiIsIkNIIjoiMUYiLCJSSCI6IjFGIiwiUEgiOiIxRiJ9LCJ1aSI6eyJsYWJlbHMiOnRydWUsImNsb2NrIjpmYWxzZSwid2VhdGhlciI6ZmFsc2UsInRyYWZmaWMiOmZhbHNlLCJmZXN0aXZhbCI6ZmFsc2UsImVzY2FwZSI6dHJ1ZX0sInN0eWxlIjoiY29sb3JsaW5lIiwibHciOjYsInByb2oiOiJwZXJzcCIsInRvZCI6NjAwLCJjYXJkIjpudWxsfQ==
+# 歌劇院 2 樓大廳
+## 05 四廳院逃生路線　歌劇院
+5、7 號門：往西口收票口逃生。
+6、8 號門：往東口收票口逃生。
+出收票口後往北側集合點 ①。
+引導出口，留意西側逃生梯下來的觀眾。
+@svg oh_2f.svg 6500,11500,21500,28000 z=650
+
+NKCA1:eyJ2IjoyLCJjIjpbOTk2Niw5MzQ2LDkyMjBdLCJ0IjpbMTI0MzAsMTYxMTUsMF0sIm0iOiJwbGF6YSIsImgiOnsiT0giOiIxRiIsIkNIIjoiMUYiLCJSSCI6IjFGIiwiUEgiOiIxRiJ9LCJ1aSI6eyJsYWJlbHMiOnRydWUsImNsb2NrIjpmYWxzZSwid2VhdGhlciI6ZmFsc2UsInRyYWZmaWMiOmZhbHNlLCJmZXN0aXZhbCI6ZmFsc2UsImVzY2FwZSI6dHJ1ZX0sInN0eWxlIjoiY29sb3JsaW5lIiwibHciOjYsInByb2oiOiJwZXJzcCIsInRvZCI6NjAwLCJjYXJkIjpudWxsfQ==
+# 歌劇院 1 樓與 2 樓夾層
+## 05 四廳院逃生路線　歌劇院
+1、3 號門：往上至 2 樓大廳，西口收票口。
+2、4 號門：往上至 2 樓大廳，東口收票口。
+引導觀眾向上移動，留意視線死角。
+@svg oh_1f.svg 6500,11500,21500,28000 z=150
+
+NKCA1:eyJ2IjoyLCJjIjpbODc1NSw2ODk1LDEyMjkzXSwidCI6WzEyMDQwLDE1OTIwLDBdLCJtIjoicGxhemEiLCJoIjp7Ik9IIjoiMUYiLCJDSCI6IjFGIiwiUkgiOiIxRiIsIlBIIjoiMUYifSwidWkiOnsibGFiZWxzIjp0cnVlLCJjbG9jayI6ZmFsc2UsIndlYXRoZXIiOmZhbHNlLCJ0cmFmZmljIjpmYWxzZSwiZmVzdGl2YWwiOmZhbHNlLCJlc2NhcGUiOnRydWV9LCJzdHlsZSI6ImNvbG9ybGluZSIsImx3Ijo2LCJwcm9qIjoicGVyc3AiLCJ0b2QiOjYwMCwiY2FyZCI6bnVsbH0=
+# 歌劇院 1 樓：輪椅席動線
+## 05 四廳院逃生路線　歌劇院
+輪椅席 14 位。
+1 號門（西）：走後台動線到營運辦公室。
+2 號門（東）：經後台後演室到演職員出入口。
+留意視線死角。
+@svg oh_1f_wheel.svg 6500,11500,21500,28000 z=150
+
+NKCA1:eyJ2IjoyLCJjIjpbOTQ0Miw4NDMxLDEwNzAxXSwidCI6WzEyMTk2LDE1OTk4LC04MDBdLCJtIjoiYjIiLCJoIjp7Ik9IIjoiMUYiLCJDSCI6IjFGIiwiUkgiOiIxRiIsIlBIIjoiMUYifSwidWkiOnsibGFiZWxzIjp0cnVlLCJjbG9jayI6ZmFsc2UsIndlYXRoZXIiOmZhbHNlLCJ0cmFmZmljIjpmYWxzZSwiZmVzdGl2YWwiOmZhbHNlLCJlc2NhcGUiOnRydWV9LCJzdHlsZSI6ImNvbG9ybGluZSIsImx3Ijo2LCJwcm9qIjoicGVyc3AiLCJ0b2QiOjYwMCwiY2FyZCI6bnVsbH0=
+# 歌劇院 B2：夥伴與同仁動線
+## 05 四廳院逃生路線　歌劇院
+夥伴出 B2 收票口，往左前方逃生門逃生。
+
+NKCA1:eyJ2IjoyLCJjIjpbODAxOSw4Mjg5LDE1ODM2XSwidCI6WzEyNDc4LDIwNTM5LDMwMF0sIm0iOiJwbGF6YSIsImgiOnsiT0giOiIxRiIsIkNIIjoiMUYiLCJSSCI6IjFGIiwiUEgiOiIxRiJ9LCJ1aSI6eyJsYWJlbHMiOnRydWUsImNsb2NrIjpmYWxzZSwid2VhdGhlciI6ZmFsc2UsInRyYWZmaWMiOmZhbHNlLCJmZXN0aXZhbCI6ZmFsc2UsImVzY2FwZSI6dHJ1ZX0sInN0eWxlIjoiY29sb3JsaW5lIiwibHciOjYsInByb2oiOiJwZXJzcCIsInRvZCI6NjAwLCJjYXJkIjpudWxsfQ==
+# 到集合點清點人數
+## 歌劇院 → 集合點 ① 北側
+西口、東口出來的觀眾都往北側集合點 ①。
+重點：說話和動作要清楚；場內 → 場外、高樓層 → 低樓層；小跑步到集合點；有人受困，馬上通知值班經理並說清楚地點。
+平面箭頭為示意路徑，實際動線以現場指示與值班經理指揮為準。
+@course evac 回到目錄
+@course evac-ph 戲劇院
+@course evac-ch 音樂廳
+@course evac-rh 表演廳
+@svg oh_site.svg

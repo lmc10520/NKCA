@@ -1,27 +1,42 @@
-// 範例教材：逃生動線（網址加 ?course=evac，或在設定的教學代碼輸入 evac）
-// 本資料夾：evac.txt（這個檔）＋ evac.svg（平面圖層，俯視北朝上）＋ assembly.svg（畫面圖層，第 3 頁的視角）
-// @svg 後面的檔名相對於這個資料夾；evac.svg 用預設範圍（site.json 的 planFrame_cm），所以不用寫範圍
+// 逃生演練（網址 ?course=evac）：目錄＋第一章「認識場館」。各廳院單元：evac-oh 歌劇院、evac-ph 戲劇院、evac-ch 音樂廳、evac-rh 表演廳
+// 由 tools/evac_lessons.py 產生；要改文字或箭頭，改程式後重新執行（或直接改這幾個 txt／svg）
 
-// ===== 第 1 頁：俯視 =====
-NKCA1:eyJ2IjoyLCJjIjpbMTUxMzEsMTY5OTYsMzM3MzddLCJ0IjpbMTUxMzEsMTcwNDYsMF0sIm0iOiJwbGF6YSIsImgiOnsiUkgiOiIxRiIsIlBIIjoiMUYifSwidWkiOnsibGFiZWxzIjp0cnVlLCJjbG9jayI6dHJ1ZSwid2VhdGhlciI6dHJ1ZSwidHJhZmZpYyI6dHJ1ZX0sInN0eWxlIjoibm9ybWFsIiwibHciOjIsInByb2oiOiJwZXJzcCIsInRvZCI6bnVsbCwiY2FyZCI6bnVsbH0=
-# 逃生動線
-## 各廳院往戶外的疏散方向
-紅：歌劇院往北側出口　橘：表演廳往北側榕泉
-黃：音樂廳往南側、東側　藍：戲劇院往南側
-@svg evac.svg
+NKCA1:eyJ2IjoyLCJjIjpbMTUwMDAsLTkwMDAsMjEwMDBdLCJ0IjpbMTUwMDAsMTUwMDAsMF0sIm0iOiJwbGF6YSIsImgiOnsiT0giOiIxRiIsIkNIIjoiMUYiLCJSSCI6IjFGIiwiUEgiOiIxRiJ9LCJ1aSI6eyJsYWJlbHMiOnRydWUsImNsb2NrIjpmYWxzZSwid2VhdGhlciI6ZmFsc2UsInRyYWZmaWMiOmZhbHNlLCJmZXN0aXZhbCI6ZmFsc2UsImVzY2FwZSI6dHJ1ZX0sInN0eWxlIjoiY29sb3JsaW5lIiwibHciOjYsInByb2oiOiJwZXJzcCIsInRvZCI6NjAwLCJjYXJkIjpudWxsfQ==
+# 廳院逃生演練
+## 前台領航員線上課程
+搭配立體模型，認識四個廳院的位置、各樓層逃生路線與戶外集合點。
+先看「認識場館」兩頁，再選擇要學習的廳院。按下一頁或鍵盤 → 繼續。
 
-// ===== 第 2 頁：同一張圖層，斜角看 =====
-NKCA1:eyJ2IjoyLCJjIjpbOTAwMCwtOTAwMCwxNzAwMF0sInQiOlsxNDUwMCwxNTUwMCwwXSwibSI6InBsYXphIiwiaCI6eyJSSCI6IjFGIiwiUEgiOiIxRiJ9LCJ1aSI6eyJsYWJlbHMiOnRydWUsImNsb2NrIjp0cnVlLCJ3ZWF0aGVyIjp0cnVlLCJ0cmFmZmljIjp0cnVlfSwic3R5bGUiOiJub3JtYWwiLCJsdyI6MiwicHJvaiI6InBlcnNwIiwidG9kIjpudWxsLCJjYXJkIjpudWxsfQ==
-# 逃生動線
-## 斜角檢視
-圖層貼在模型的平面座標上，轉動視角也會對齊建築。
-@svg evac.svg
+NKCA1:eyJ2IjoyLCJjIjpbMTUwMDAsLTQ1MDAsMjYwMDBdLCJ0IjpbMTUwMDAsMTUyMDAsMF0sIm0iOiJwbGF6YSIsImgiOnsiT0giOiIxRiIsIkNIIjoiMUYiLCJSSCI6IjFGIiwiUEgiOiIxRiJ9LCJ1aSI6eyJsYWJlbHMiOnRydWUsImNsb2NrIjpmYWxzZSwid2VhdGhlciI6ZmFsc2UsInRyYWZmaWMiOmZhbHNlLCJmZXN0aXZhbCI6ZmFsc2UsImVzY2FwZSI6dHJ1ZX0sInN0eWxlIjoiY29sb3JsaW5lIiwibHciOjYsInByb2oiOiJwZXJzcCIsInRvZCI6NjAwLCJjYXJkIjpudWxsfQ==
+# 四廳院位置
+## 01 認識場館
+歌劇院（OH）在中央，戲劇院（PH）在西，音樂廳（CH）與表演廳（RH）在東。
+模型已切到逃生狀態：紅色是逃生梯。
+@svg halls.svg
 
-// ===== 第 3 頁：畫面圖層（任意視角） =====
-// @screen 的 SVG 是照這一頁的畫面畫的（設定 → 簡報 →「下載目前畫面底圖」），拖曳畫面時會淡出
-NKCA1:eyJ2IjoyLCJjIjpbMjUwMCwtNDAwMCw1NTAwXSwidCI6WzcwMDAsNjAwMCwwXSwibSI6InBsYXphIiwiaCI6eyJSSCI6IjFGIiwiUEgiOiIxRiJ9LCJ1aSI6eyJsYWJlbHMiOnRydWUsImNsb2NrIjp0cnVlLCJ3ZWF0aGVyIjp0cnVlLCJ0cmFmZmljIjp0cnVlfSwic3R5bGUiOiJub3JtYWwiLCJsdyI6MiwicHJvaiI6InBlcnNwIiwidG9kIjpudWxsLCJjYXJkIjpudWxsfQ==
-# 集合點
-## 戲劇院南側草坪
-疏散後在集合點清點人數。
-@svg evac.svg
-@screen assembly.svg
+NKCA1:eyJ2IjoyLCJjIjpbMTUwMDAsLTQ1MDAsMjYwMDBdLCJ0IjpbMTUwMDAsMTUyMDAsMF0sIm0iOiJwbGF6YSIsImgiOnsiT0giOiIxRiIsIkNIIjoiMUYiLCJSSCI6IjFGIiwiUEgiOiIxRiJ9LCJ1aSI6eyJsYWJlbHMiOnRydWUsImNsb2NrIjpmYWxzZSwid2VhdGhlciI6ZmFsc2UsInRyYWZmaWMiOmZhbHNlLCJmZXN0aXZhbCI6ZmFsc2UsImVzY2FwZSI6dHJ1ZX0sInN0eWxlIjoiY29sb3JsaW5lIiwibHciOjYsInByb2oiOiJwZXJzcCIsInRvZCI6NjAwLCJjYXJkIjpudWxsfQ==
+# 逃出來之後，往這三個集合點
+## 01 認識場館
+① 北側：歌劇院、表演廳、營運辦公室
+② 東南側：音樂廳
+③ 南側（圓石）：戲劇院、入口大廳、榕樹廣場、樹冠大廳
+@svg assembly_points.svg
+
+NKCA1:eyJ2IjoyLCJjIjpbMTUwMDAsLTQ1MDAsMjYwMDBdLCJ0IjpbMTUwMDAsMTUyMDAsMF0sIm0iOiJwbGF6YSIsImgiOnsiT0giOiIxRiIsIkNIIjoiMUYiLCJSSCI6IjFGIiwiUEgiOiIxRiJ9LCJ1aSI6eyJsYWJlbHMiOnRydWUsImNsb2NrIjpmYWxzZSwid2VhdGhlciI6ZmFsc2UsInRyYWZmaWMiOmZhbHNlLCJmZXN0aXZhbCI6ZmFsc2UsImVzY2FwZSI6dHJ1ZX0sInN0eWxlIjoiY29sb3JsaW5lIiwibHciOjYsInByb2oiOiJwZXJzcCIsInRvZCI6NjAwLCJjYXJkIjpudWxsfQ==
+# 先學會看圖
+## 05 四廳院逃生路線　讀圖方式
+紅色樓梯：逃生梯（模型的逃生狀態）
+黃色箭頭：觀眾往外走的方向
+藍色虛線：輪椅動線與等待區
+綠色圓圈：戶外集合點
+灰色加禁止符號：非優先使用
+每一頁可以自由拖曳、縮放模型；按上一頁／下一頁會回到教材視角。
+
+NKCA1:eyJ2IjoyLCJjIjpbMTUwMDAsLTkwMDAsMjEwMDBdLCJ0IjpbMTUwMDAsMTUwMDAsMF0sIm0iOiJwbGF6YSIsImgiOnsiT0giOiIxRiIsIkNIIjoiMUYiLCJSSCI6IjFGIiwiUEgiOiIxRiJ9LCJ1aSI6eyJsYWJlbHMiOnRydWUsImNsb2NrIjpmYWxzZSwid2VhdGhlciI6ZmFsc2UsInRyYWZmaWMiOmZhbHNlLCJmZXN0aXZhbCI6ZmFsc2UsImVzY2FwZSI6dHJ1ZX0sInN0eWxlIjoiY29sb3JsaW5lIiwibHciOjYsInByb2oiOiJwZXJzcCIsInRvZCI6NjAwLCJjYXJkIjpudWxsfQ==
+# 選擇廳院
+## 05 四廳院逃生路線
+每個廳院從最高樓層往下，一層一層看逃生路線。
+@course evac-oh 歌劇院
+@course evac-ph 戲劇院
+@course evac-ch 音樂廳
+@course evac-rh 表演廳

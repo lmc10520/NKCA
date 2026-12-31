@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 15000 16500" width="1500" height="1650">
+<!-- 由 tools/evac_lessons.py 產生；模型範圍 6500,11500,21500,28000（cm，北朝上） -->
+<polyline points="5400,12800 4100,11700 3657,11020" fill="none" stroke="#5c4300" stroke-width="112" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/>
+<polyline points="5400,12800 4100,11700 3657,11020" fill="none" stroke="#f2b400" stroke-width="70" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="3560,10870 3757,10976 3577,11093" fill="#f2b400" stroke="#5c4300" stroke-width="21" stroke-linejoin="round"/>
+<polyline points="8800,12800 10100,11700 10425,11245" fill="none" stroke="#5c4300" stroke-width="112" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/>
+<polyline points="8800,12800 10100,11700 10425,11245" fill="none" stroke="#f2b400" stroke-width="70" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="10530,11100 10502,11322 10328,11197" fill="#f2b400" stroke="#5c4300" stroke-width="21" stroke-linejoin="round"/>
+<line x1="3260" y1="10870" x2="2960" y2="11520" stroke="#1f6f43" stroke-width="34"/>
+<circle cx="3260" cy="10870" r="88" fill="#1f6f43" stroke="#fff" stroke-width="29"/>
+<rect x="2320" y="11352" width="1281" height="336" rx="168" fill="#1f6f43" stroke="#fff" stroke-width="25"/>
+<text x="2960" y="11596" font-size="210" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">西口收票口</text>
+<line x1="10830" y1="11100" x2="11130" y2="11750" stroke="#1f6f43" stroke-width="34"/>
+<circle cx="10830" cy="11100" r="88" fill="#1f6f43" stroke="#fff" stroke-width="29"/>
+<rect x="10490" y="11582" width="1281" height="336" rx="168" fill="#1f6f43" stroke="#fff" stroke-width="25"/>
+<text x="11130" y="11826" font-size="210" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">東口收票口</text>
+</svg>

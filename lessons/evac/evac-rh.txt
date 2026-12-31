@@ -1,0 +1,45 @@
+// 逃生演練：表演廳（網址 ?course=evac-rh）。由 tools/evac_lessons.py 產生
+
+NKCA1:eyJ2IjoyLCJjIjpbMTUwMDAsLTQ1MDAsMjYwMDBdLCJ0IjpbMTUwMDAsMTUyMDAsMF0sIm0iOiJwbGF6YSIsImgiOnsiT0giOiIxRiIsIkNIIjoiMUYiLCJSSCI6IjFGIiwiUEgiOiIxRiJ9LCJ1aSI6eyJsYWJlbHMiOnRydWUsImNsb2NrIjpmYWxzZSwid2VhdGhlciI6ZmFsc2UsInRyYWZmaWMiOmZhbHNlLCJmZXN0aXZhbCI6ZmFsc2UsImVzY2FwZSI6dHJ1ZX0sInN0eWxlIjoiY29sb3JsaW5lIiwibHciOjYsInByb2oiOiJwZXJzcCIsInRvZCI6NjAwLCJjYXJkIjpudWxsfQ==
+# 表演廳　RH
+## 認識位置與集合點
+集合點：① 北側
+出口樓層：2 樓主收票口與北口
+輪椅席：1 樓 6 位
+@svg rh_site.svg
+
+NKCA1:eyJ2IjoyLCJjIjpbMTgxNjksMTM2NTUsNTM4MV0sInQiOlsyMDM2MywxOTY4MSwwXSwibSI6InBsYXphIiwiaCI6eyJPSCI6IjFGIiwiQ0giOiIxRiIsIlJIIjoiMUYiLCJQSCI6IjFGIn0sInVpIjp7ImxhYmVscyI6dHJ1ZSwiY2xvY2siOmZhbHNlLCJ3ZWF0aGVyIjpmYWxzZSwidHJhZmZpYyI6ZmFsc2UsImZlc3RpdmFsIjpmYWxzZSwiZXNjYXBlIjp0cnVlfSwic3R5bGUiOiJjb2xvcmxpbmUiLCJsdyI6NiwicHJvaiI6InBlcnNwIiwidG9kIjo2MDAsImNhcmQiOm51bGx9
+# 表演廳路線總表
+## 05 四廳院逃生路線
+2 樓：2、3 號門從 2 樓主收票口與北口逃生
+1 樓：1 號門上到 2 樓大廳，從主收票口或北口逃出（也可從 1 樓電梯旁逃生梯往上逃出）；座位單號側觀眾也可從左側逃生出口逃到東側警衛室
+輪椅席 6 位（1 樓）：一律從左側逃生出口逃到東側警衛室外
+圖例：紅色＝逃生梯（模型已切到逃生狀態）、黃色箭頭＝觀眾動線、藍色虛線＝輪椅動線、綠色＝戶外集合點。
+
+NKCA1:eyJ2IjoyLCJjIjpbMTQ2NTAsMTQzNDMsMTExNDldLCJ0IjpbMTcyMDAsMjEzNTAsNTAwXSwibSI6InBsYXphIiwiaCI6eyJPSCI6IjFGIiwiQ0giOiIxRiIsIlJIIjoiMkYiLCJQSCI6IjFGIn0sInVpIjp7ImxhYmVscyI6dHJ1ZSwiY2xvY2siOmZhbHNlLCJ3ZWF0aGVyIjpmYWxzZSwidHJhZmZpYyI6ZmFsc2UsImZlc3RpdmFsIjpmYWxzZSwiZXNjYXBlIjp0cnVlfSwic3R5bGUiOiJjb2xvcmxpbmUiLCJsdyI6NiwicHJvaiI6InBlcnNwIiwidG9kIjo2MDAsImNhcmQiOm51bGx9
+# 表演廳 2 樓
+## 05 四廳院逃生路線　表演廳
+2、3 號門：從 2 樓主收票口與北口逃生，往北側集合點 ①。
+引導出口，留意視線死角。
+@svg rh_2f.svg 12500,16000,26000,28000 z=650
+
+NKCA1:eyJ2IjoyLCJjIjpbMTg3NzIsMTM2NzIsNzY4M10sInQiOlsyMDgyNSwxOTMxMiwwXSwibSI6InBsYXphIiwiaCI6eyJPSCI6IjFGIiwiQ0giOiIxRiIsIlJIIjoiMUYiLCJQSCI6IjFGIn0sInVpIjp7ImxhYmVscyI6dHJ1ZSwiY2xvY2siOmZhbHNlLCJ3ZWF0aGVyIjpmYWxzZSwidHJhZmZpYyI6ZmFsc2UsImZlc3RpdmFsIjpmYWxzZSwiZXNjYXBlIjp0cnVlfSwic3R5bGUiOiJjb2xvcmxpbmUiLCJsdyI6NiwicHJvaiI6InBlcnNwIiwidG9kIjo2MDAsImNhcmQiOm51bGx9
+# 表演廳 1 樓
+## 05 四廳院逃生路線　表演廳
+1 號門：上到 2 樓大廳，從主收票口或北口逃出；也可以走電梯旁逃生梯往上。
+座位單號側觀眾：可以走左側逃生出口到東側警衛室。
+輪椅席 6 位：一律從左側逃生出口到東側警衛室外。
+留意視線死角。
+@svg rh_1f.svg 12500,16000,26000,28000 z=150
+
+NKCA1:eyJ2IjoyLCJjIjpbMTMxMTEsMTI3NjUsMTI1MzRdLCJ0IjpbMTY2MjIsMjI0MTEsMzAwXSwibSI6InBsYXphIiwiaCI6eyJPSCI6IjFGIiwiQ0giOiIxRiIsIlJIIjoiMUYiLCJQSCI6IjFGIn0sInVpIjp7ImxhYmVscyI6dHJ1ZSwiY2xvY2siOmZhbHNlLCJ3ZWF0aGVyIjpmYWxzZSwidHJhZmZpYyI6ZmFsc2UsImZlc3RpdmFsIjpmYWxzZSwiZXNjYXBlIjp0cnVlfSwic3R5bGUiOiJjb2xvcmxpbmUiLCJsdyI6NiwicHJvaiI6InBlcnNwIiwidG9kIjo2MDAsImNhcmQiOm51bGx9
+# 到集合點清點人數
+## 表演廳 → 集合點 ① 北側
+主收票口、北口出來的觀眾往北側集合點 ①；從東側警衛室出來的觀眾由工作人員引導繞行到集合點。
+重點：說話和動作要清楚；場內 → 場外、高樓層 → 低樓層；小跑步到集合點；有人受困，馬上通知值班經理並說清楚地點。
+平面箭頭為示意路徑，實際動線以現場指示與值班經理指揮為準。
+@course evac 回到目錄
+@course evac-oh 歌劇院
+@course evac-ph 戲劇院
+@course evac-ch 音樂廳
+@svg rh_site.svg
