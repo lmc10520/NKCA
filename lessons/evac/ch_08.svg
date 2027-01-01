@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 13000 12000" width="1300" height="1200">
+<!-- 由 tools/evac_lessons.py 產生；模型範圍 16000,5500,29000,17500（cm，北朝上） -->
+<line x1="8600" y1="7800" x2="8900" y2="7000" stroke="#1f6f43" stroke-width="24"/>
+<circle cx="8600" cy="7800" r="65" fill="#1f6f43" stroke="#fff" stroke-width="20"/>
+<rect x="8390" y="6868" width="1020" height="264" rx="132" fill="#1f6f43" stroke="#fff" stroke-width="17"/>
+<text x="8900" y="7061" font-size="170" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">東口收票口</text>
+<rect x="5880" y="5484" width="240" height="232" rx="116" fill="#c9a400" stroke="#fff" stroke-width="15"/>
+<text x="6000" y="5654" font-size="150" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">2</text>
+<polyline points="6100,5900 7600,7300 8225,7717" fill="none" stroke="#6b5000" stroke-width="82" stroke-linejoin="round" stroke-linecap="round" opacity=".5"/>
+<polyline points="6100,5900 7600,7300 8225,7717" fill="none" stroke="#f2b400" stroke-width="55" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="8350,7800 8163,7783 8263,7634" fill="#f2b400" stroke="#6b5000" stroke-width="14" stroke-linejoin="round"/>
+<polyline points="8850,7800 10354,8164" fill="none" stroke="#6b5000" stroke-width="82" stroke-linejoin="round" stroke-linecap="round" opacity=".5"/>
+<polyline points="8850,7800 10354,8164" fill="none" stroke="#f2b400" stroke-width="55" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="10500,8200 10319,8248 10361,8074" fill="#f2b400" stroke="#6b5000" stroke-width="14" stroke-linejoin="round"/>
+<circle cx="10700" cy="8700" r="330" fill="#00a050" stroke="#fff" stroke-width="46"/>
+<text x="10700" y="8832" font-size="379" fill="#fff" text-anchor="middle" font-weight="700" font-family="Roboto, sans-serif">2</text>
+<rect x="10054" y="9261" width="1292" height="264" rx="132" fill="#00a050" stroke="#fff" stroke-width="17"/>
+<text x="10700" y="9454" font-size="170" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">集合點 東南側</text>
+</svg>

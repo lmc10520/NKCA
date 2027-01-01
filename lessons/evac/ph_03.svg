@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12000 17000" width="1200" height="1700">
+<!-- 由 tools/evac_lessons.py 產生；模型範圍 500,3500,12500,20500（cm，北朝上） -->
+<line x1="3350" y1="4920" x2="2750" y2="4120" stroke="#e0261b" stroke-width="24"/>
+<circle cx="3350" cy="4920" r="65" fill="#e0261b" stroke="#fff" stroke-width="20"/>
+<rect x="2155" y="3988" width="1190" height="264" rx="132" fill="#e0261b" stroke="#fff" stroke-width="17"/>
+<text x="2750" y="4181" font-size="170" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">等待救援空間</text>
+<polyline points="4700,7200 3700,5800 3432,5394" fill="none" stroke="#ffffff" stroke-width="82" stroke-linejoin="round" stroke-linecap="round" opacity=".5" stroke-dasharray="121 77"/>
+<polyline points="4700,7200 3700,5800 3432,5394" fill="none" stroke="#0b6fd6" stroke-width="55" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="121 77"/>
+<polygon points="3350,5270 3515,5357 3365,5456" fill="#0b6fd6" stroke="#ffffff" stroke-width="14" stroke-linejoin="round"/>
+</svg>

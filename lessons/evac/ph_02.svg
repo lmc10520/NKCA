@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12000 17000" width="1200" height="1700">
+<!-- 由 tools/evac_lessons.py 產生；模型範圍 500,3500,12500,20500（cm，北朝上） -->
+<line x1="8100" y1="4900" x2="8700" y2="4100" stroke="#e0261b" stroke-width="24"/>
+<circle cx="8100" cy="4900" r="65" fill="#e0261b" stroke="#fff" stroke-width="20"/>
+<rect x="8003" y="3968" width="1394" height="264" rx="132" fill="#e0261b" stroke="#fff" stroke-width="17"/>
+<text x="8700" y="4161" font-size="170" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">8 號門旁逃生門</text>
+<rect x="6815" y="7484" width="570" height="232" rx="116" fill="#0072be" stroke="#fff" stroke-width="15"/>
+<text x="7100" y="7654" font-size="150" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">8　10</text>
+<polyline points="7200,7200 7900,5900 8056,5392" fill="none" stroke="#6b5000" stroke-width="82" stroke-linejoin="round" stroke-linecap="round" opacity=".5"/>
+<polyline points="7200,7200 7900,5900 8056,5392" fill="none" stroke="#f2b400" stroke-width="55" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="8100,5250 8137,5433 7966,5380" fill="#f2b400" stroke="#6b5000" stroke-width="14" stroke-linejoin="round"/>
+</svg>

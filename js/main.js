@@ -1123,7 +1123,7 @@ function startDeck(txt, resolve) {
 }
 function startCues(cues) {
   pres.cues = cues;
-  if (!state.presenting) pres.keep = { festival: state.festival };
+  if (!state.presenting) pres.keep = { festival: state.festival, context: state.context };
   $('presBar').classList.toggle('single', cues.length < 2);
   $('settings').classList.add('hidden'); closeOverview();
   state.presenting = true; document.body.classList.add('presenting');
@@ -1181,7 +1181,7 @@ function exitPres() {
   state.presenting = false; document.body.classList.remove('presenting');
   $('presBar').classList.add('hidden'); $('presText').classList.add('hidden'); renderLiftPanel(true);
   plan.show([]); screenLayer.show([]);
-  if (pres.keep) { setToggle('festival', pres.keep.festival); pres.keep = null; }
+  if (pres.keep) { setToggle('festival', pres.keep.festival); if (state.context !== pres.keep.context) setToggle('context', pres.keep.context); pres.keep = null; }
   pois.highlight(null);
   if (pres.course) { pres.course = null; setCourseURL(null); }
 }

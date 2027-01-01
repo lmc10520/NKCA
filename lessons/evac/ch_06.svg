@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 13000 12000" width="1300" height="1200">
+<!-- 由 tools/evac_lessons.py 產生；模型範圍 16000,5500,29000,17500（cm，北朝上） -->
+<line x1="2670" y1="5660" x2="3370" y2="6160" stroke="#0b6fd6" stroke-width="24"/>
+<circle cx="2670" cy="5660" r="65" fill="#0b6fd6" stroke="#fff" stroke-width="20"/>
+<rect x="2860" y="6028" width="1020" height="264" rx="132" fill="#0b6fd6" stroke="#fff" stroke-width="17"/>
+<text x="3370" y="6221" font-size="170" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">梯內等待區</text>
+<line x1="7214" y1="5632" x2="6514" y2="6132" stroke="#0b6fd6" stroke-width="24"/>
+<circle cx="7214" cy="5632" r="65" fill="#0b6fd6" stroke="#fff" stroke-width="20"/>
+<rect x="6004" y="6000" width="1020" height="264" rx="132" fill="#0b6fd6" stroke="#fff" stroke-width="17"/>
+<text x="6514" y="6193" font-size="170" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">梯內等待區</text>
+</svg>

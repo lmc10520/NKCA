@@ -1,15 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40000 28000" width="4000" height="2800">
 <!-- 由 tools/evac_lessons.py 產生；模型範圍 -4000,2000,36000,30000（cm，北朝上） -->
-<circle cx="17600" cy="13300" r="8640" fill="none" stroke="#e50012" stroke-width="432" stroke-dasharray="1382 691"/>
-<rect x="15947" y="7521" width="3305" height="845" rx="422" fill="#e50012" stroke="#fff" stroke-width="63"/>
-<text x="17600" y="8133" font-size="528" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">OH　歌劇院</text>
-<circle cx="10300" cy="15000" r="7872" fill="none" stroke="#0072be" stroke-width="394" stroke-dasharray="1260 630"/>
-<rect x="8647" y="9697" width="3305" height="845" rx="422" fill="#0072be" stroke="#fff" stroke-width="63"/>
-<text x="10300" y="10309" font-size="528" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">PH　戲劇院</text>
-<circle cx="24900" cy="17500" r="7296" fill="none" stroke="#c9a400" stroke-width="365" stroke-dasharray="1167 584"/>
-<rect x="23247" y="12554" width="3305" height="845" rx="422" fill="#c9a400" stroke="#fff" stroke-width="63"/>
-<text x="24900" y="13167" font-size="528" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">CH　音樂廳</text>
-<circle cx="25200" cy="9900" r="5376" fill="none" stroke="#e98b19" stroke-width="269" stroke-dasharray="860 430"/>
-<rect x="23547" y="6144" width="3305" height="845" rx="422" fill="#e98b19" stroke="#fff" stroke-width="63"/>
-<text x="25200" y="6757" font-size="528" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">RH　表演廳</text>
+<rect x="16672" y="13052" width="1856" height="496" rx="248" fill="#e50012" stroke="#fff" stroke-width="32"/>
+<text x="17600" y="13415" font-size="320" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">OH 歌劇院</text>
+<rect x="9372" y="14752" width="1856" height="496" rx="248" fill="#0072be" stroke="#fff" stroke-width="32"/>
+<text x="10300" y="15115" font-size="320" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">PH 戲劇院</text>
+<rect x="23972" y="17252" width="1856" height="496" rx="248" fill="#c9a400" stroke="#fff" stroke-width="32"/>
+<text x="24900" y="17615" font-size="320" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">CH 音樂廳</text>
+<rect x="24272" y="9652" width="1856" height="496" rx="248" fill="#e98b19" stroke="#fff" stroke-width="32"/>
+<text x="25200" y="10015" font-size="320" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">RH 表演廳</text>
 </svg>
