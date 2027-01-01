@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 13500 12000" width="1350" height="1200">
+<!-- 由 tools/evac_lessons.py 產生；模型範圍 12500,16000,26000,28000（cm，北朝上） -->
+<line x1="6900" y1="9340" x2="6300" y2="10040" stroke="#1f6f43" stroke-width="24"/>
+<circle cx="6900" cy="9340" r="65" fill="#1f6f43" stroke="#fff" stroke-width="20"/>
+<rect x="5875" y="9908" width="850" height="264" rx="132" fill="#1f6f43" stroke="#fff" stroke-width="17"/>
+<text x="6300" y="10101" font-size="170" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">主收票口</text>
+<line x1="7300" y1="6500" x2="7900" y2="5900" stroke="#1f6f43" stroke-width="24"/>
+<circle cx="7300" cy="6500" r="65" fill="#1f6f43" stroke="#fff" stroke-width="20"/>
+<rect x="7645" y="5768" width="510" height="264" rx="132" fill="#1f6f43" stroke="#fff" stroke-width="17"/>
+<text x="7900" y="5961" font-size="170" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">北口</text>
+<rect x="8460" y="8384" width="480" height="232" rx="116" fill="#e98b19" stroke="#fff" stroke-width="15"/>
+<text x="8700" y="8554" font-size="150" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">2　3</text>
+<polyline points="8400,8700 7332,9269" fill="none" stroke="#6b5000" stroke-width="82" stroke-linejoin="round" stroke-linecap="round" opacity=".5"/>
+<polyline points="8400,8700 7332,9269" fill="none" stroke="#f2b400" stroke-width="55" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="7200,9340 7302,9183 7386,9341" fill="#f2b400" stroke="#6b5000" stroke-width="14" stroke-linejoin="round"/>
+<polyline points="8400,7700 7600,6811" fill="none" stroke="#6b5000" stroke-width="82" stroke-linejoin="round" stroke-linecap="round" opacity=".5"/>
+<polyline points="8400,7700 7600,6811" fill="none" stroke="#f2b400" stroke-width="55" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="7500,6700 7676,6762 7543,6881" fill="#f2b400" stroke="#6b5000" stroke-width="14" stroke-linejoin="round"/>
+</svg>

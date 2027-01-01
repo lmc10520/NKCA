@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 13000 12000" width="1300" height="1200">
+<!-- 由 tools/evac_lessons.py 產生；模型範圍 16000,5500,29000,17500（cm，北朝上） -->
+<line x1="7714" y1="5332" x2="8614" y2="4682" stroke="#e0261b" stroke-width="24"/>
+<circle cx="7714" cy="5332" r="65" fill="#e0261b" stroke="#fff" stroke-width="20"/>
+<rect x="7747" y="4550" width="1734" height="264" rx="132" fill="#e0261b" stroke="#fff" stroke-width="17"/>
+<text x="8614" y="4743" font-size="170" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">6 號門對面逃生出口</text>
+<line x1="5000" y1="1760" x2="5000" y2="1060" stroke="#6b7077" stroke-width="24"/>
+<circle cx="5000" cy="1760" r="65" fill="#6b7077" stroke="#fff" stroke-width="20"/>
+<rect x="4150" y="928" width="1700" height="264" rx="132" fill="#6b7077" stroke="#fff" stroke-width="17"/>
+<text x="5000" y="1121" font-size="170" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">北側逃生梯　非優先</text>
+<circle cx="5000" cy="1760" r="230" fill="none" stroke="#d93025" stroke-width="58"/>
+<line x1="4839" y1="1599" x2="5161" y2="1921" stroke="#d93025" stroke-width="58"/>
+<rect x="5840" y="6284" width="720" height="232" rx="116" fill="#c9a400" stroke="#fff" stroke-width="15"/>
+<text x="6200" y="6454" font-size="150" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">4　6　8</text>
+<polyline points="6300,6100 7100,5800 7402,5531" fill="none" stroke="#6b5000" stroke-width="82" stroke-linejoin="round" stroke-linecap="round" opacity=".5"/>
+<polyline points="6300,6100 7100,5800 7402,5531" fill="none" stroke="#f2b400" stroke-width="55" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="7514,5432 7450,5608 7331,5474" fill="#f2b400" stroke="#6b5000" stroke-width="14" stroke-linejoin="round"/>
+</svg>

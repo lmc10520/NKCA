@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 15000 16500" width="1500" height="1650">
+<!-- 由 tools/evac_lessons.py 產生；模型範圍 6500,11500,21500,28000（cm，北朝上） -->
+<line x1="3260" y1="10870" x2="2960" y2="11420" stroke="#1f6f43" stroke-width="24"/>
+<circle cx="3260" cy="10870" r="65" fill="#1f6f43" stroke="#fff" stroke-width="20"/>
+<rect x="2450" y="11288" width="1020" height="264" rx="132" fill="#1f6f43" stroke="#fff" stroke-width="17"/>
+<text x="2960" y="11481" font-size="170" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">西口收票口</text>
+<line x1="10830" y1="11100" x2="11130" y2="11650" stroke="#1f6f43" stroke-width="24"/>
+<circle cx="10830" cy="11100" r="65" fill="#1f6f43" stroke="#fff" stroke-width="20"/>
+<rect x="10620" y="11518" width="1020" height="264" rx="132" fill="#1f6f43" stroke="#fff" stroke-width="17"/>
+<text x="11130" y="11711" font-size="170" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">東口收票口</text>
+<rect x="5280" y="12984" width="240" height="232" rx="116" fill="#e50012" stroke="#fff" stroke-width="15"/>
+<text x="5400" y="13154" font-size="150" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">9</text>
+<rect x="8635" y="12984" width="330" height="232" rx="116" fill="#e50012" stroke="#fff" stroke-width="15"/>
+<text x="8800" y="13154" font-size="150" fill="#fff" text-anchor="middle" font-weight="700" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">10</text>
+<polyline points="5300,12800 4100,11700 3641,10995" fill="none" stroke="#6b5000" stroke-width="82" stroke-linejoin="round" stroke-linecap="round" opacity=".5"/>
+<polyline points="5300,12800 4100,11700 3641,10995" fill="none" stroke="#f2b400" stroke-width="55" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="3560,10870 3724,10958 3574,11056" fill="#f2b400" stroke="#6b5000" stroke-width="14" stroke-linejoin="round"/>
+<polyline points="8900,12800 10100,11700 10442,11221" fill="none" stroke="#6b5000" stroke-width="82" stroke-linejoin="round" stroke-linecap="round" opacity=".5"/>
+<polyline points="8900,12800 10100,11700 10442,11221" fill="none" stroke="#f2b400" stroke-width="55" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="10530,11100 10507,11285 10361,11181" fill="#f2b400" stroke="#6b5000" stroke-width="14" stroke-linejoin="round"/>
+</svg>
