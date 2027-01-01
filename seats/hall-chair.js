@@ -3,7 +3,7 @@
  * Unofficial, non-commercial page for educational and outreach purposes only. Not affiliated with the venue. No commercial use of this page, its 3D models, fabrics or logo.
  */
 /*
- * hall-chair.js  廳院座椅 3D 元件（第 12 版）
+ * hall-chair.js  廳院座椅 3D 元件（第 13 版）
  *
  * 放進網頁：
  *   <script type="module" src="hall-chair.js"></script>
@@ -31,6 +31,7 @@
  *   no-ui           不顯示內建的樓層鈕、椅墊鈕與提示，改用自己的按鈕
  *   lang            zh（預設）／en
  *   armrest         可開式扶手（少數座椅才有，在坐著的人左手邊）：open 轉開／closed 闔上；沒加時是一般扶手。用到時才下載 armrest.glb
+ *   back            椅背高度：high 是高椅背，椅背板往上多 32 公分，布面大小不變；沒加時是一般高度。用到時才下載 highback.glb
  *   wall            椅子後方顯示該廳的牆面，圖檔與地板色寫在 HallChair.walls。加上或拿掉這個屬性時會淡入淡出；沒加時背景是透明的
  *
  * 滑鼠    左鍵拖曳旋轉；中鍵（或 Shift＋左鍵）拖曳平移，連按兩下中鍵回到中間，切換角度時也會回到中間；滾輪以游標處為中心縮放，見 immersive
@@ -38,8 +39,8 @@
  * 方法    toggleCushion()  lookAt('row'|'seat'|'top') 轉過去看號碼牌  resetView() 回到整張椅子
  *         turnTo({yaw,pitch,zoom})，例如 turnTo({ pitch: 88 }) 從上方俯視  snapshot()
  *         preload('CH') 先下載某一廳  prepare('CH') 下載後連貼圖也先送進顯示卡，換過去時不會頓
- *         toggleArmrest() 轉開或闔上可開式扶手；點扶手也可以
- * 事件    armrestchange  chairready  chairchange（開始換廳或換樓層，適合在這時一起換底色）  cushionchange  chairerror
+ *         toggleArmrest() 轉開或闔上可開式扶手；點扶手也可以  toggleBack() 切換椅背高度
+ * 事件    armrestchange  backchange  chairready  chairchange（開始換廳或換樓層，適合在這時一起換底色）  cushionchange  chairerror
  * 樣式    --chair-accent  --chair-on-accent  --chair-font  --chair-pick 選中的樓層  --chair-on-pick；::part(button)  ::part(hint)  ::part(floors)  ::part(floor)
  *         padding 讓椅子與按鈕留在內距以內，畫面仍鋪滿整個元件，適合在四周疊上自己的標題或按鈕
  *
@@ -68,8 +69,8 @@ export const FLOORS = {
   '4F': { ground: '#680a1e', leaf: '#ad2a42', accent: '#8a1730' },
 };
 const TEXT = {
-  zh: { press: '壓下椅墊', fold: '收起椅墊', down: '椅墊已壓下', up: '椅墊已收起', hint: '單指旋轉，雙指平移與縮放，點椅墊可壓下或收起', opened: '扶手已轉開', closed: '扶手已闔上', mouse: '左鍵旋轉，中鍵平移，點椅墊可壓下或收起', loading: '載入座椅中', failed: '座椅載入失敗，請重新整理', no3d: '這個瀏覽器無法顯示 3D', floors: '樓層', label: (h, f, r, s) => `${h.zh}${f ? ` ${f}` : ''}座椅 3D 模型${r ? `，${r} 排` : ''}${s ? `${r ? ' ' : '，'}${s} 號` : ''}。左右方向鍵旋轉，上下方向鍵俯仰，空白鍵壓下或收起椅墊。` },
-  en: { press: 'Press seat down', fold: 'Fold seat up', down: 'Seat is down', up: 'Seat is folded up', hint: 'Drag to turn, two fingers to move and zoom, tap the seat to fold it', opened: 'Armrest is open', closed: 'Armrest is closed', mouse: 'Drag to turn, middle-drag to move, click the seat to fold it', loading: 'Loading seat', failed: 'The seat could not be loaded. Please refresh.', no3d: 'This browser cannot show 3D', floors: 'Floor', label: (h, f, r, s) => `3D model of the ${h.en} seat${f ? `, ${f}` : ''}${r ? `, row ${r}` : ''}${s ? `, seat ${s}` : ''}. Left and right arrows turn it, up and down arrows tilt it, space presses or folds the seat.` },
+  zh: { press: '壓下椅墊', fold: '收起椅墊', down: '椅墊已壓下', up: '椅墊已收起', hint: '單指旋轉，雙指平移與縮放，點椅墊可壓下或收起', opened: '扶手已轉開', closed: '扶手已闔上', tall: '已換成高椅背', usual: '已換回一般椅背', mouse: '左鍵旋轉，中鍵平移，點椅墊可壓下或收起', loading: '載入座椅中', failed: '座椅載入失敗，請重新整理', no3d: '這個瀏覽器無法顯示 3D', floors: '樓層', label: (h, f, r, s) => `${h.zh}${f ? ` ${f}` : ''}座椅 3D 模型${r ? `，${r} 排` : ''}${s ? `${r ? ' ' : '，'}${s} 號` : ''}。左右方向鍵旋轉，上下方向鍵俯仰，空白鍵壓下或收起椅墊。` },
+  en: { press: 'Press seat down', fold: 'Fold seat up', down: 'Seat is down', up: 'Seat is folded up', hint: 'Drag to turn, two fingers to move and zoom, tap the seat to fold it', opened: 'Armrest is open', closed: 'Armrest is closed', tall: 'High back', usual: 'Normal back', mouse: 'Drag to turn, middle-drag to move, click the seat to fold it', loading: 'Loading seat', failed: 'The seat could not be loaded. Please refresh.', no3d: 'This browser cannot show 3D', floors: 'Floor', label: (h, f, r, s) => `3D model of the ${h.en} seat${f ? `, ${f}` : ''}${r ? `, row ${r}` : ''}${s ? `, seat ${s}` : ''}. Left and right arrows turn it, up and down arrows tilt it, space presses or folds the seat.` },
 };
 const hallName = (v) => {
   const s = String(v ?? '').trim();
@@ -142,7 +143,7 @@ const loadArm = () => (armJob ??= (async () => {
 
 // 四廳共用的外形
 let shapeJob = null;
-const PARTS = ['Frame', 'Backrest', 'Plates', 'Cushion', 'SeatPan', 'SeatPlate', 'ArmLeft', 'ArmLeftPlate'];
+const PARTS = ['Frame', 'Backrest', 'Plates', 'Cushion', 'SeatPan', 'SeatPlate', 'ArmLeft', 'ArmLeftPlate', 'Shell', 'TopPlate'];
 const loadShape = () => (shapeJob ??= (async () => {
   const { scene } = await parse(await source(HallChair.shape));
   return Object.fromEntries(PARTS.map((n) => [n, scene.getObjectByName(n).geometry]));
@@ -158,6 +159,24 @@ async function loadLook(name, onProgress) {
   for (const t of [wood, fabric, relief, light]) t.anisotropy = 8;
   return { set: { wood, fabric, relief, light, travel, parts: gltf.scene.getObjectByName('Chair').userData.fabricParts ?? null }, geo };
 }
+
+// 高椅背：整片椅背板，可以從一般高度長上去
+let highJob = null;
+const loadHigh = () => (highJob ??= (async () => {
+  const gltf = await parse(await source('highback'));
+  const node = gltf.scene.getObjectByName('HighBack');
+  const g = node.geometry;
+  g.setAttribute('hcFlapUv', g.getAttribute('uv2'));
+  g.setAttribute('hcRise', g.getAttribute('_rise'));
+  g.setAttribute('hcLow', g.getAttribute('uv1'));
+  g.setAttribute('hcOwn', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count).fill(1), 1));
+  g.deleteAttribute('uv2');
+  g.deleteAttribute('_rise');
+  const names = gltf.parser.json.images.map((m) => m.name);
+  const light = {};
+  for (const h of Object.keys(HALLS)) { light[h] = await gltf.parser.getDependency('texture', names.indexOf(`light_${h}`)); light[h].anisotropy = 8; }
+  return { geo: g, light, rise: new THREE.Vector3(...node.userData.rise) };
+})().catch((error) => { highJob = null; throw error; }));
 
 function loadHall(name, onProgress) {
   if (!cache.has(name)) {
@@ -376,15 +395,20 @@ const GLSL_LIGHT = /* glsl */`
   reflectedLight.indirectSpecular *= min(1.0, lit * 1.15) * hcGloss;
 }`;
 
-function makeMaterial(kind, shared, own, flap = false) {
+function makeMaterial(kind, shared, own, flap = false, rise = false) {
   const m = new THREE.MeshStandardMaterial({ roughness: { wood: 0.4, fabric: 0.9, plate: 0.34, hardware: 0.42 }[kind], metalness: kind === 'plate' ? 0.25 : 0 });
   if (flap) m.defines.HC_FLAP = '';
+  if (rise) m.defines.HC_RISE = '';
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, shared, own);
     s.vertexShader = s.vertexShader
-      .replace('#include <common>', '#include <common>\nvarying float vHcY;\nvarying vec2 vHcUvB;\nuniform vec2 hcPartA, hcPartB;\n#ifdef HC_FLAP\nattribute vec2 hcFlapUv; attribute float hcOwn; varying vec2 vHcFlap; varying float vHcOwn;\n#endif')
+      .replace('#include <common>', '#include <common>\nvarying float vHcY;\nvarying vec2 vHcUvB;\nuniform vec2 hcPartA, hcPartB;\n#ifdef HC_FLAP\nattribute vec2 hcFlapUv; attribute float hcOwn; varying vec2 vHcFlap; varying float vHcOwn;\n#endif\n#ifdef HC_RISE\nattribute float hcRise; attribute vec2 hcLow; uniform float hcLift; uniform vec3 hcUp;\n#endif')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef HC_RISE\ntransformed -= hcUp * hcRise * (1.0 - hcLift);\n#endif')
       .replace('#include <uv_vertex>', `#include <uv_vertex>
 #ifdef USE_MAP
+#ifdef HC_RISE
+  vMapUv = mix(hcLow, vMapUv, hcLift);
+#endif
   vHcUvB = vec2(vMapUv.x, hcPartB.x + vMapUv.y * hcPartB.y);
   vMapUv.y = hcPartA.x + vMapUv.y * hcPartA.y;
 #endif
@@ -516,7 +540,7 @@ button:focus-visible{outline:3px solid var(--_a);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){canvas,.hint{transition:none}}`;
 
 export class HallChair extends HTMLElement {
-  static observedAttributes = ['hall', 'floor', 'row', 'raw', 'seat', 'cushion', 'lang', 'yaw', 'pitch', 'zoom', 'auto-rotate', 'follow', 'wall', 'armrest'];
+  static observedAttributes = ['hall', 'floor', 'row', 'raw', 'seat', 'cushion', 'lang', 'yaw', 'pitch', 'zoom', 'auto-rotate', 'follow', 'wall', 'armrest', 'back'];
   /** 模型所在資料夾 */
   static base = new URL('./models/', import.meta.url).href;
   /** 選用：改由自己提供模型，{ opera: 網址 | ArrayBuffer | () => ArrayBuffer }；也可在載入這支程式前先設定 window.hallChairModels */
@@ -536,6 +560,7 @@ export class HallChair extends HTMLElement {
   #visible = false;
   #fold = { now: 0, from: 0, to: 0, t0: 0, ms: 0 };
   #wipe = null;
+  #high = { now: 0, from: 0, to: 0, t0: 0 }; // 高椅背：now 長高的程度
   #arm = { kind: false, now: 0, from: 0, to: 0, t0: 0 }; // 可開式扶手：kind 是否換上、now 轉開的程度
   #home = { yaw: -42, pitch: 28, zoom: 1 };
   #view = { yaw: -42, pitch: 28, zoom: 1, ...CENTER, panX: 0, panY: 0 };
@@ -578,6 +603,10 @@ export class HallChair extends HTMLElement {
   get armrest() { return this.hasAttribute('armrest') ? (this.getAttribute('armrest') === 'open' ? 'open' : 'closed') : null; }
   set armrest(v) { if (v) this.setAttribute('armrest', v === 'open' ? 'open' : 'closed'); else this.removeAttribute('armrest'); }
   toggleArmrest() { this.armrest = this.armrest === 'open' ? 'closed' : 'open'; }
+  /** 椅背高度：null 一般、'high' 高椅背 */
+  get back() { return this.getAttribute('back') === 'high' ? 'high' : null; }
+  set back(v) { if (v === 'high') this.setAttribute('back', 'high'); else this.removeAttribute('back'); }
+  toggleBack() { this.back = this.back ? null : 'high'; }
   turnTo({ yaw, pitch, zoom, x, y, z } = {}) {
     const G = this.#goal;
     if (Number.isFinite(yaw)) G.yaw = this.#view.yaw + ((((yaw - this.#view.yaw) % 360) + 540) % 360) - 180; // 走最短的方向
@@ -598,7 +627,8 @@ export class HallChair extends HTMLElement {
     const wasDown = part === 'seat' && (this.cushion === 'down' || this.#lifted);
     const right = part === 'row' && (((this.#view.yaw % 360) + 360) % 360) < 180; // 看離目前角度較近的那一側扶手
     if (part === 'seat') this.#lifted = false;
-    this.turnTo(right ? { ...p, yaw: -p.yaw, x: -p.x } : p);
+    const up = part === 'top' && this.back && this.#three?.high ? this.#three.high.rise : { y: 0, z: 0 }; // 高椅背的長牌在更高的地方
+    this.turnTo({ ...(right ? { ...p, yaw: -p.yaw, x: -p.x } : p), y: p.y + up.y, z: p.z + up.z });
     this.#rest = Infinity; // 看號碼時先不要自動轉走
     if (wasDown) { this.cushion = 'up'; this.#lifted = true; }
   }
@@ -645,6 +675,7 @@ export class HallChair extends HTMLElement {
     } else if (name === 'cushion') this.#setCushion(v === 'up');
     else if (name === 'wall') this.#paintWall(true);
     else if (name === 'armrest') this.#setArm();
+    else if (name === 'back') this.#setBack();
     else if (name === 'lang') this.#label();
     else if (name === 'yaw' || name === 'pitch' || name === 'zoom') {
       const n = parseFloat(v);
@@ -815,6 +846,7 @@ export class HallChair extends HTMLElement {
         for (const k of ['wood', 'fabric']) { own[k].hcMapB.value = next.set[k]; own[k].hcReliefB.value = next.set.relief; }
         own.plate.hcMapB.value = T.plates[1].texture;
         if (T.arm) { T.renderer.initTexture(T.arm.light[next.hall]); T.arm.at.hcFlapB.value = T.arm.light[next.hall]; }
+        if (T.high) { T.renderer.initTexture(T.high.light[next.hall]); T.high.at.hcFlapB.value = T.high.light[next.hall]; }
         for (const k of ['wood', 'fabric', 'plate']) own[k].hcLightB.value = next.set.light;
         this.#dress('B', next);
         this.#wipe = { next, t0: performance.now(), g0: HALLS[this.#shown.hall].gloss, g1: HALLS[next.hall].gloss };
@@ -887,6 +919,7 @@ export class HallChair extends HTMLElement {
       m.userData.on = true;
     }
     if (this.#three.arm) this.#three.arm.at.hcFlapA.value = this.#three.arm.light[look.hall];
+    if (this.#three.high) this.#three.high.at.hcFlapA.value = this.#three.high.light[look.hall];
     this.#dress('A', look);
     shared.hcGloss.value = HALLS[look.hall].gloss;
     shared.hcWipe.value = 0;
@@ -904,16 +937,61 @@ export class HallChair extends HTMLElement {
     const T = this.#three;
     const { mats, scene } = T;
     const mesh = (g, m) => { const o = new THREE.Mesh(g, m); o.frustumCulled = false; return o; };
-    const still = [mesh(geo.Frame, mats.wood_still), mesh(geo.Backrest, mats.fabric_still), mesh(geo.Plates, mats.plate_still)];
+    const still = [mesh(geo.Frame, mats.wood_still), mesh(geo.Backrest, mats.fabric_still), mesh(geo.Plates, mats.plate_still), mesh(geo.Shell, mats.wood_still), mesh(geo.TopPlate, mats.plate_still)];
     const plain = [mesh(geo.ArmLeft, mats.wood_still), mesh(geo.ArmLeftPlate, mats.plate_still)]; // 一般扶手；換上可開式扶手時藏起來
     const moving = [mesh(geo.Cushion, mats.fabric_moving), mesh(geo.SeatPan, mats.wood_moving), mesh(geo.SeatPlate, mats.plate_moving)];
     const seat = new THREE.Group();
     seat.position.set(0, HINGE.y, HINGE.z);
     seat.add(...moving);
-    T.parts = { seat, plain, all: [...still, ...plain, ...moving] };
+    T.parts = { seat, plain, shell: still[3], top: still[4], all: [...still, ...plain, ...moving] };
     scene.add(T.floor, ...still, ...plain, seat);
     this.#pose();
     this.#setArm();
+    this.#setBack();
+  }
+  /* ---- 高椅背 ---- */
+  async #setBack() {
+    const T = this.#three;
+    if (!T?.parts) return;
+    const want = this.back;
+    if (want && !T.high) {
+      let model;
+      try { model = await loadHigh(); } catch (error) { this.#emit('chairerror', { error }); return; }
+      if (this.#three !== T) return;
+      if (!T.high) {
+        const { shared, own, env, mats, scene, renderer } = T;
+        const at = { hcFlapA: { value: model.light[this.#shown?.hall ?? this.#hall] }, hcFlapB: { value: model.light[this.#wipe?.next.hall ?? this.#hall] }, hcOpen: { value: 0 }, hcLift: { value: 0 }, hcUp: { value: model.rise.clone().normalize() }, hcPartA: { value: new THREE.Vector2(0, 1) }, hcPartB: { value: new THREE.Vector2(0, 1) }, hcHover: { value: 0 } };
+        const m = (mats.wood_high = makeMaterial('wood', shared, { ...own.wood, ...at }, true, true));
+        m.envMap = env;
+        m.envMapIntensity = mats.wood_still.envMapIntensity;
+        if (this.#shown) { m.map = mats.wood_still.map; m.aoMap = this.#shown.set.light; }
+        m.userData.on = !!this.#shown;
+        renderer.initTexture(at.hcFlapA.value);
+        const mesh = new THREE.Mesh(model.geo, m);
+        mesh.frustumCulled = false;
+        mesh.visible = false;
+        scene.add(mesh);
+        T.high = { ...model, at, mesh };
+      }
+      if (this.back !== want) { this.#setBack(); return; }
+    }
+    if (!T.high) return;
+    const H = this.#high;
+    Object.assign(H, { from: H.now, to: want ? 1 : 0, t0: performance.now() });
+    if (!this.$.stage.classList.contains('ready') || calm()) H.now = H.to;
+    this.$.say.textContent = this.#t()[want ? 'tall' : 'usual'];
+    this.#poseBack();
+    this.#wake();
+    this.#emit('backchange', { back: want });
+  }
+  #poseBack() {
+    const T = this.#three;
+    if (!T.high) return;
+    const k = this.#high.now;
+    T.high.mesh.visible = k > 0;
+    T.parts.shell.visible = k === 0;
+    T.high.at.hcLift.value = T.high.at.hcOpen.value = k;
+    T.parts.top.position.copy(T.high.rise).multiplyScalar(k); // 椅背上的長牌跟著上去
   }
   /* ---- 可開式扶手 ---- */
   async #setArm() {
@@ -1029,6 +1107,14 @@ export class HallChair extends HTMLElement {
       this.#poseArm();
       busy = true;
     }
+    // 椅背長高、縮回
+    const B = this.#high;
+    if (B.now !== B.to && T.high) {
+      const t = clamp((performance.now() - B.t0) / 900, 0, 1);
+      B.now = t >= 1 ? B.to : B.from + (B.to - B.from) * t * t * (3 - 2 * t);
+      this.#poseBack();
+      busy = true;
+    }
     // 換廳：新的布面與木色由下往上換上
     if (this.#wipe) {
       const w = this.#wipe;
@@ -1088,12 +1174,13 @@ export class HallChair extends HTMLElement {
     const t = Math.tan(rad(cam.fov / 2));
     const wide = Math.max(0.2, 1 - (T.pad.left + T.pad.right) / T.w);
     const open = this.#arm.now * clamp((1.6 - V.zoom) / 0.5, 0, 1); // 扶手轉開時，畫面往那一側讓出位置
-    const d = (Math.max(0.541 / (t * T.free), (0.462 + 0.07 * open) / (t * cam.aspect * wide)) + 0.354) / Math.min(V.zoom, NEAR);
+    const tall = T.high ? this.#high.now * clamp(1 - (Math.abs(V.x - CENTER.x) + Math.abs(V.y - CENTER.y) + Math.abs(V.z - CENTER.z)) / 0.05, 0, 1) : 0; // 高椅背時退後一點、中心往上；看號碼牌時不變
+    const d = (Math.max((0.541 + 0.17 * tall) / (t * T.free), (0.462 + 0.07 * open) / (t * cam.aspect * wide)) + 0.354) / Math.min(V.zoom, NEAR);
     cam.zoom = Math.max(1, V.zoom / NEAR);
-    const x = V.x + 0.09 * open;
-    cam.position.set(x + Math.sin(yaw) * Math.cos(pitch) * d, V.y + Math.sin(pitch) * d, V.z + Math.cos(yaw) * Math.cos(pitch) * d);
+    const x = V.x + 0.09 * open, y = V.y + 0.162 * tall, z = V.z - 0.028 * tall;
+    cam.position.set(x + Math.sin(yaw) * Math.cos(pitch) * d, y + Math.sin(pitch) * d, z + Math.cos(yaw) * Math.cos(pitch) * d);
     cam.up.set(-Math.sin(yaw) * Math.sin(pitch), Math.cos(pitch), -Math.cos(yaw) * Math.sin(pitch)); // 到正上方時方向也不會亂跳
-    cam.lookAt(x, V.y, V.z);
+    cam.lookAt(x, y, z);
     cam.setViewOffset(T.w, T.h, (T.pad.right - T.pad.left) / 2 - V.panX * V.zoom, ((1 - T.free) * T.h) / 2 - T.pad.top - V.panY * V.zoom, T.w, T.h);
     if (T.wall) { T.wall.rotation.y = yaw; T.wall.material.uniforms.turn.value = yaw * BACK; }
     T.renderer.render(T.scene, cam);

@@ -3,7 +3,7 @@
 // 離線瀏覽：安裝時存下全部檔案，之後一律先用存好的。
 // 網站任何檔案有改動時，要執行 node tools/update-sw.mjs 重新產生清單與版本，使用者才會拿到新版。
 const PREFIX = 'nkca-seats-'; // 只清除自己的舊版，不動同網域其他網頁的快取
-const VERSION = '030ce26c2e';
+const VERSION = 'b96347b086';
 const FILES = [
   "cloth/concert.jpg",
   "cloth/opera-2F.jpg",
@@ -25,6 +25,7 @@ const FILES = [
   "models/armrest.glb",
   "models/chair.glb",
   "models/concert.glb",
+  "models/highback.glb",
   "models/opera.glb",
   "models/playhouse.glb",
   "models/recital.glb",

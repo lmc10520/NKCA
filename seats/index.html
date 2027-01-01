@@ -112,10 +112,10 @@ html[data-floor="4F"] .halls [data-hall=opera] i{background-image:url(cloth/oper
 /* 右側：一排圓形小按鈕，每顆一個字。四個角度、號碼牌，直式再加上椅墊 */
 .tools{grid-area:1/3/3/4;align-self:center;display:grid;gap:3px;padding:3px}
 .views{display:contents}
-.views button,.number>button,.tools .arm,.tools .seat{display:grid;place-items:center;width:var(--tile);height:var(--tile);padding:0;border:0;border-radius:50%;background:var(--soft);font-size:17px;line-height:1;transition:background-color .15s,transform .15s}
-.views button:hover,.number>button:hover,.tools .arm:hover,.tools .seat:hover{background:color-mix(in srgb,var(--ink) 17%,transparent)}
+.views button,.number>button,.tools :is(.high,.arm),.tools .seat{display:grid;place-items:center;width:var(--tile);height:var(--tile);padding:0;border:0;border-radius:50%;background:var(--soft);font-size:17px;line-height:1;transition:background-color .15s,transform .15s}
+.views button:hover,.number>button:hover,.tools :is(.high,.arm):hover,.tools .seat:hover{background:color-mix(in srgb,var(--ink) 17%,transparent)}
 .tools button:active{transform:scale(.95)}
-.views [aria-pressed=true],.views [aria-pressed=true]:hover,.tools .arm[aria-pressed=true],.tools .arm[aria-pressed=true]:hover,.number>[aria-expanded=true],.number>[aria-expanded=true]:hover{background:var(--pick);font-weight:900}
+.views [aria-pressed=true],.views [aria-pressed=true]:hover,.tools :is(.high,.arm)[aria-pressed=true],.tools :is(.high,.arm)[aria-pressed=true]:hover,.number>[aria-expanded=true],.number>[aria-expanded=true]:hover{background:var(--pick);font-weight:900}
 .tools .seat{display:none}
 
 /* 號碼牌：平常只有「#」一顆按鈕，按下才往旁邊展開 */
@@ -175,6 +175,8 @@ html[data-floor="4F"] .halls [data-hall=opera] i{background-image:url(cloth/oper
  body.typing .plates{visibility:visible;right:auto;left:50%;top:auto;bottom:8px;transform:translate(-50%,0)}
 }
 @media(prefers-reduced-motion:reduce){html,.halls i,.halls button,.tools button,.scene button,.plates{transition:none}.halls .wait i{animation:none}}
+/* 很矮的畫面（橫拿手機）：右側按鈕排成兩欄 */
+@media(min-aspect-ratio:1/1) and (max-height:360px){.tools{grid-template-columns:auto auto;align-self:start;border-radius:27px}}
 
 /* 從主畫面開啟時沒有瀏覽器外框：按鈕避開瀏海、圓角與狀態列 */
 html{--st:env(safe-area-inset-top,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
@@ -214,6 +216,7 @@ html{--st:env(safe-area-inset-top,0px);--sl:env(safe-area-inset-left,0px);--sr:e
    <button type="button"><output>4-6</output>排號-座號</button>
   </form>
  </div>
+ <button type="button" class="high" aria-label="高椅背" title="高椅背" aria-pressed="false">高</button>
  <button type="button" class="arm" aria-label="可開式扶手" title="可開式扶手" aria-pressed="false">扶</button>
  <button type="button" class="seat">壓</button>
 </div>
@@ -318,6 +321,16 @@ html{--st:env(safe-area-inset-top,0px);--sl:env(safe-area-inset-left,0px);--sr:e
     chair.armrest = 'open';
   });
   chair.addEventListener('armrestchange', (e) => arm.setAttribute('aria-pressed', !!e.detail.armrest));
+
+  // 高椅背（部分座椅）：按下換成高的，再按一次換回一般高度
+  const high = document.querySelector('.tools .high');
+  high.addEventListener('click', () => {
+    use();
+    if (looking || chair.view.zoom > 1.05) chair.turnTo({ zoom: 1 }); // 放大時先回到整張椅子
+    looking = null;
+    chair.toggleBack();
+  });
+  chair.addEventListener('backchange', (e) => high.setAttribute('aria-pressed', !!e.detail.back));
 
   // 直式畫面的椅墊按鈕（橫式用元件內建的那一顆）
   const fold = document.querySelector('.tools .seat');
