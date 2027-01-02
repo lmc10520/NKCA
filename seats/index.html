@@ -427,7 +427,10 @@ html{--st:env(safe-area-inset-top,0px);--sl:env(safe-area-inset-left,0px);--sr:e
     // 離線瀏覽：椅子都載好之後，才把整個網站存進裝置，不和畫面搶網路
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       const fresh = !navigator.serviceWorker.controller;
-      navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => {
+      // 每次連網開啟都看線上 sw.js 的版本，和存好的不同就在背景存新版，下次開啟就是新版。
+      // 不用 registration.update()：椅子一直轉動時，瀏覽器會把它無限延後
+      const latest = navigator.onLine ? fetch('sw.js', { cache: 'no-store' }).then((r) => r.text()).then((t) => t.match(/VERSION = '(\w+)'/)[1]) : Promise.reject();
+      latest.then((v) => navigator.serviceWorker.register(`sw.js?v=${v}`)).then(() => navigator.serviceWorker.ready).then(() => {
         if (!fresh) return;
         const note = document.querySelector('.note');
         note.textContent = '已可離線瀏覽';
