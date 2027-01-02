@@ -3,7 +3,7 @@
  * Unofficial, non-commercial page for educational and outreach purposes only. Not affiliated with the venue. No commercial use of this page, its 3D models, fabrics or logo.
  */
 /*
- * hall-chair.js  廳院座椅 3D 元件（第 13 版）
+ * hall-chair.js  廳院座椅 3D 元件（第 14 版）
  *
  * 放進網頁：
  *   <script type="module" src="hall-chair.js"></script>
@@ -36,7 +36,8 @@
  *
  * 滑鼠    左鍵拖曳旋轉；中鍵（或 Shift＋左鍵）拖曳平移，連按兩下中鍵回到中間，切換角度時也會回到中間；滾輪以游標處為中心縮放，見 immersive
  * 觸控    單指拖曳旋轉；雙指一起拖曳平移，張開或併攏縮放，最大 8 倍
- * 方法    toggleCushion()  lookAt('row'|'seat'|'top') 轉過去看號碼牌  resetView() 回到整張椅子
+ * 椅墊    手指或滑鼠按住收起的椅墊會壓下，放開就彈回；要一直壓著，用按鈕、空白鍵或 cushion 屬性
+ * 方法    toggleCushion()  press(毫秒) 像用手壓一下再彈回  lookAt('row'|'seat'|'top') 轉過去看號碼牌  resetView() 回到整張椅子
  *         turnTo({yaw,pitch,zoom})，例如 turnTo({ pitch: 88 }) 從上方俯視  snapshot()
  *         preload('CH') 先下載某一廳  prepare('CH') 下載後連貼圖也先送進顯示卡，換過去時不會頓
  *         toggleArmrest() 轉開或闔上可開式扶手；點扶手也可以  toggleBack() 切換椅背高度
@@ -69,8 +70,8 @@ export const FLOORS = {
   '4F': { ground: '#680a1e', leaf: '#ad2a42', accent: '#8a1730' },
 };
 const TEXT = {
-  zh: { press: '壓下椅墊', fold: '收起椅墊', down: '椅墊已壓下', up: '椅墊已收起', hint: '單指旋轉，雙指平移與縮放，點椅墊可壓下或收起', opened: '扶手已轉開', closed: '扶手已闔上', tall: '已換成高椅背', usual: '已換回一般椅背', mouse: '左鍵旋轉，中鍵平移，點椅墊可壓下或收起', loading: '載入座椅中', failed: '座椅載入失敗，請重新整理', no3d: '這個瀏覽器無法顯示 3D', floors: '樓層', label: (h, f, r, s) => `${h.zh}${f ? ` ${f}` : ''}座椅 3D 模型${r ? `，${r} 排` : ''}${s ? `${r ? ' ' : '，'}${s} 號` : ''}。左右方向鍵旋轉，上下方向鍵俯仰，空白鍵壓下或收起椅墊。` },
-  en: { press: 'Press seat down', fold: 'Fold seat up', down: 'Seat is down', up: 'Seat is folded up', hint: 'Drag to turn, two fingers to move and zoom, tap the seat to fold it', opened: 'Armrest is open', closed: 'Armrest is closed', tall: 'High back', usual: 'Normal back', mouse: 'Drag to turn, middle-drag to move, click the seat to fold it', loading: 'Loading seat', failed: 'The seat could not be loaded. Please refresh.', no3d: 'This browser cannot show 3D', floors: 'Floor', label: (h, f, r, s) => `3D model of the ${h.en} seat${f ? `, ${f}` : ''}${r ? `, row ${r}` : ''}${s ? `, seat ${s}` : ''}. Left and right arrows turn it, up and down arrows tilt it, space presses or folds the seat.` },
+  zh: { press: '壓下椅墊', fold: '收起椅墊', down: '椅墊已壓下', up: '椅墊已收起', hint: '單指旋轉，雙指平移與縮放，按住椅墊可壓下', opened: '扶手已轉開', closed: '扶手已闔上', tall: '已換成高椅背', usual: '已換回一般椅背', mouse: '左鍵旋轉，中鍵平移，按住椅墊可壓下', loading: '載入座椅中', failed: '座椅載入失敗，請重新整理', no3d: '這個瀏覽器無法顯示 3D', floors: '樓層', label: (h, f, r, s) => `${h.zh}${f ? ` ${f}` : ''}座椅 3D 模型${r ? `，${r} 排` : ''}${s ? `${r ? ' ' : '，'}${s} 號` : ''}。左右方向鍵旋轉，上下方向鍵俯仰，空白鍵壓下或收起椅墊。` },
+  en: { press: 'Press seat down', fold: 'Fold seat up', down: 'Seat is down', up: 'Seat is folded up', hint: 'Drag to turn, two fingers to move and zoom, hold the seat to press it down', opened: 'Armrest is open', closed: 'Armrest is closed', tall: 'High back', usual: 'Normal back', mouse: 'Drag to turn, middle-drag to move, hold the seat to press it down', loading: 'Loading seat', failed: 'The seat could not be loaded. Please refresh.', no3d: 'This browser cannot show 3D', floors: 'Floor', label: (h, f, r, s) => `3D model of the ${h.en} seat${f ? `, ${f}` : ''}${r ? `, row ${r}` : ''}${s ? `, seat ${s}` : ''}. Left and right arrows turn it, up and down arrows tilt it, space presses or folds the seat.` },
 };
 const hallName = (v) => {
   const s = String(v ?? '').trim();
@@ -505,7 +506,7 @@ void main() {
 const CSS = /* css */`
 :host{display:block;position:relative;aspect-ratio:1;min-width:0;--_a:var(--chair-accent,#1f1f1f);--_o:var(--chair-on-accent,#fff);font-family:var(--chair-font,inherit);-webkit-tap-highlight-color:transparent}
 :host([hidden]){display:none}
-.stage{position:absolute;inset:0;outline:none;touch-action:none;cursor:grab;border-radius:inherit;overflow:hidden;-webkit-user-select:none;user-select:none}
+.stage{position:absolute;inset:0;outline:none;touch-action:none;cursor:grab;border-radius:inherit;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 :host([page-scroll]) .stage{touch-action:pan-y}
 .stage.hit{cursor:pointer}.stage.drag{cursor:grabbing}
 .stage:focus-visible{box-shadow:inset 0 0 0 3px var(--_a)}
@@ -558,7 +559,8 @@ export class HallChair extends HTMLElement {
   #raf = 0;
   #last = 0;
   #visible = false;
-  #fold = { now: 0, from: 0, to: 0, t0: 0, ms: 0 };
+  #fold = { up: false, now: 0, from: 0, to: 0, t0: 0, ms: 0 }; // up：放手時該停在哪裡；to：現在正往哪裡動
+  #hand = { on: false, t0: 0, wait: 0, back: 0 }; // 用手壓著椅墊
   #wipe = null;
   #high = { now: 0, from: 0, to: 0, t0: 0 }; // 高椅背：now 長高的程度
   #arm = { kind: false, now: 0, from: 0, to: 0, t0: 0 }; // 可開式扶手：kind 是否換上、now 轉開的程度
@@ -596,8 +598,10 @@ export class HallChair extends HTMLElement {
   get seat() { return this.#plateText('seat'); }
   set seat(v) { this.setAttribute('seat', v ?? ''); }
   /** 椅墊：down 壓下、up 收起 */
-  get cushion() { return this.#fold.to ? 'up' : 'down'; }
+  get cushion() { return this.#fold.up ? 'up' : 'down'; }
   set cushion(v) { this.setAttribute('cushion', v === 'up' ? 'up' : 'down'); }
+  /** 像用手壓一下椅墊，過一會兒放開，椅墊自己彈回 */
+  press(ms = 600) { this.#push(); this.#letGo(ms); }
   toggleCushion() { this.#lifted = false; this.cushion = this.cushion === 'down' ? 'up' : 'down'; }
   /** 可開式扶手：null 一般扶手、'closed' 闔上、'open' 轉開 */
   get armrest() { return this.hasAttribute('armrest') ? (this.getAttribute('armrest') === 'open' ? 'open' : 'closed') : null; }
@@ -693,6 +697,7 @@ export class HallChair extends HTMLElement {
     on(s, 'pointercancel', (e) => this.#up(e, true));
     on(s, 'pointerleave', () => { this.#hoverGoal = 0; this.#wake(); });
     on(s, 'mousedown', (e) => { if (e.button === 1) e.preventDefault(); }); // 不要出現瀏覽器的自動捲動
+    on(s, 'contextmenu', (e) => { if (this.#pointers.size) e.preventDefault(); }); // 手指長按時不要跳出選單
     on(s, 'dragstart', (e) => e.preventDefault());
     on(s, 'wheel', (e) => this.#wheel(e), { passive: false });
     on(s, 'touchmove', (e) => { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); }, { passive: false }); // page-scroll 時，雙指仍歸椅子
@@ -740,7 +745,7 @@ export class HallChair extends HTMLElement {
     this.$.floors.hidden = this.#hall !== 'opera';
     this.$.floors.setAttribute('aria-label', t.floors);
     for (const b of this.$.floors.children) b.setAttribute('aria-pressed', b.dataset.floor === this.#floor);
-    this.$.button.textContent = this.#fold.to ? t.press : t.fold;
+    this.$.button.textContent = this.#fold.up ? t.press : t.fold;
     this.$.hint.textContent = this.$.ui.classList.contains('busy') ? t.loading : t[HINT];
     if (!this.$.load.classList.contains('bad')) this.$.load.firstChild.textContent = t.loading;
   }
@@ -943,7 +948,7 @@ export class HallChair extends HTMLElement {
     const seat = new THREE.Group();
     seat.position.set(0, HINGE.y, HINGE.z);
     seat.add(...moving);
-    T.parts = { seat, plain, shell: still[3], top: still[4], all: [...still, ...plain, ...moving] };
+    T.parts = { seat, moving, plain, shell: still[3], top: still[4], all: [...still, ...plain, ...moving] };
     scene.add(T.floor, ...still, ...plain, seat);
     this.#pose();
     this.#setArm();
@@ -1067,15 +1072,37 @@ export class HallChair extends HTMLElement {
   #setCushion(up) {
     const F = this.#fold;
     const to = up ? 1 : 0;
-    if (F.to === to) return;
-    const started = !!this.#three?.parts;
-    Object.assign(F, { from: F.now, to, t0: performance.now(), ms: started && !calm() ? 720 * Math.max(0.45, Math.abs(to - F.now)) : 0 });
-    if (!F.ms) { F.now = to; this.#pose(); }
+    if (F.up === up) return;
+    F.up = up;
+    this.#swing(to, 720);
     this.#label();
     this.$.say.textContent = up ? this.#t().up : this.#t().down;
     if (this.getAttribute('cushion') !== this.cushion) this.setAttribute('cushion', this.cushion);
     this.#emit('cushionchange', { cushion: this.cushion });
     this.#wake();
+  }
+
+  #swing(to, ms, hand = false) {
+    const F = this.#fold;
+    if (F.to === to) return;
+    Object.assign(F, { from: F.now, to, hand, t0: performance.now(), ms: this.#three?.parts && !calm() ? ms * Math.max(0.45, Math.abs(to - F.now)) : 0 });
+    if (!F.ms) { F.now = to; this.#pose(); }
+    this.#wake();
+  }
+  #push() { // 手壓下去。已經用按鈕壓下時，椅墊不動
+    const H = this.#hand;
+    clearTimeout(H.back);
+    if (!this.#fold.up) return;
+    if (!H.on) H.t0 = performance.now();
+    H.on = true;
+    this.#swing(0, 380, true);
+  }
+  #letGo(least = 170) { // 手放開，椅墊彈回；點得很快時，也至少壓一小段再彈回
+    const H = this.#hand;
+    clearTimeout(H.wait);
+    if (!H.on) return;
+    clearTimeout(H.back);
+    H.back = setTimeout(() => { H.on = false; if (this.#fold.up) this.#swing(1, 560); }, Math.max(0, least - (performance.now() - H.t0)));
   }
 
   /* ---- 迴圈：只有在畫面需要改變時才繪製 ---- */
@@ -1094,6 +1121,7 @@ export class HallChair extends HTMLElement {
       const t = F.ms ? clamp((performance.now() - F.t0) / F.ms, 0, 1) : 1;
       let k;
       if (F.to) { const a = clamp(t / 0.8, 0, 1); k = a * a * (3 - 2 * a) - (t > 0.8 ? 0.03 * Math.sin((Math.PI * (t - 0.8)) / 0.2) : 0); } // 收到底時輕輕回彈
+      else if (F.hand) k = 1 - (1 - t) ** 3; // 用手壓：馬上跟著動
       else k = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
       F.now = t >= 1 ? F.to : F.from + (F.to - F.from) * k;
       this.#pose();
@@ -1223,12 +1251,18 @@ export class HallChair extends HTMLElement {
     const list = [...T.parts.all.filter((o) => !arm || !T.parts.plain.includes(o)), ...(arm ? [...T.arm.meshes, ...T.arm.turning] : [])];
     return T.ray.intersectObjects(list, false)[0]?.object ?? null;
   }
+  #live(hit) { return !!hit && ((this.#fold.up && this.#three.parts.moving.includes(hit)) || (this.#arm.kind && !!this.#three.arm?.turning.includes(hit))); } // 按了會有反應的地方
   #down(e) {
     if (e.pointerType === 'mouse' && e.button > 1) return;
     const pan = e.pointerType === 'mouse' && (e.button === 1 || e.shiftKey);
     this.$.stage.setPointerCapture?.(e.pointerId);
     this.#pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: e.timeStamp, pan, moved: this.#pointers.size > 0 });
-    if (this.#pointers.size > 1) this.#pointers.forEach((p) => { p.moved = true; });
+    if (this.#pointers.size > 1) { this.#pointers.forEach((p) => { p.moved = true; }); this.#letGo(0); }
+    else if (!pan && e.button === 0 && this.#fold.up && this.#three?.parts.moving.includes(this.#hit(e))) {
+      this.#pointers.get(e.pointerId).seat = true;
+      clearTimeout(this.#hand.wait);
+      this.#hand.wait = setTimeout(() => this.#push(), 90); // 稍等一下，分得出是要按還是要轉
+    }
     this.#spin = 0;
     if (this.#rest === Infinity) this.#rest = 0;
     this.#goal.yaw = this.#view.yaw += this.#view.leanYaw || 0;
@@ -1241,14 +1275,15 @@ export class HallChair extends HTMLElement {
     if (!p) {
       if (e.pointerType === 'mouse') {
         const hit = this.#hit(e);
-        this.$.stage.classList.toggle('hit', !!hit);
-        const goal = hit ? 1 : 0;
+        const live = this.#live(hit);
+        this.$.stage.classList.toggle('hit', live);
+        const goal = live ? 1 : 0;
         if (goal !== this.#hoverGoal) { this.#hoverGoal = goal; this.#wake(); }
       }
       return;
     }
     const dx = e.clientX - p.x, dy = e.clientY - p.y;
-    if (!p.moved && Math.hypot(e.clientX - p.x0, e.clientY - p.y0) > (e.pointerType === 'mouse' ? 4 : 9)) { p.moved = true; this.$.stage.classList.add('drag'); this.$.hint.classList.add('off'); }
+    if (!p.moved && Math.hypot(e.clientX - p.x0, e.clientY - p.y0) > (e.pointerType === 'mouse' ? 4 : 9)) { p.moved = true; clearTimeout(this.#hand.wait); this.$.stage.classList.add('drag'); this.$.hint.classList.add('off'); } // 已經壓下的椅墊，拖著轉時仍然壓著
     if (this.#pointers.size > 1) {
       const [a, b] = [...this.#pointers.values()];
       const before = Math.hypot(a.x - b.x, a.y - b.y);
@@ -1301,6 +1336,8 @@ export class HallChair extends HTMLElement {
     const p = this.#pointers.get(e.pointerId);
     if (!p) return;
     this.#pointers.delete(e.pointerId);
+    if (p.seat && !p.moved && !cancelled) { this.#push(); this.$.hint.classList.add('off'); } // 點一下：壓一小段就彈回
+    if (p.seat) this.#letGo();
     if (e.pointerType !== 'mouse') this.#pointers.forEach((q) => { q.held = true; });
     this.$.stage.classList.remove('drag');
     if (e.timeStamp - p.t > 90 || calm()) this.#spin = 0;
@@ -1310,8 +1347,6 @@ export class HallChair extends HTMLElement {
     } else if (!cancelled && !p.moved) {
       const hit = this.#hit(e);
       if (hit && this.#arm.kind && this.#three.arm?.turning.includes(hit)) this.toggleArmrest();
-      else if (hit) this.toggleCushion();
-      if (hit) this.$.hint.classList.add('off');
     }
     this.#wake();
   }
