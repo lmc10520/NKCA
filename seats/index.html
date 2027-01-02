@@ -418,10 +418,10 @@ html{--st:env(safe-area-inset-top,0px);--sl:env(safe-area-inset-left,0px);--sr:e
   for (const type of ['pointerdown', 'keydown', 'wheel']) addEventListener(type, pause, { capture: true, passive: true });
   chair.addEventListener('chairready', () => { if (!resume) show(); }, { once: true });
 
-  // 第一次出現時：先從上方看頂端，再降到斜前方，然後壓下椅墊
+  // 第一次出現時：先從上方看頂端，再降到斜前方，然後示範壓一下椅墊，放開會彈回
   chair.addEventListener('pointerdown', use);
   chair.addEventListener('chairready', async () => {
-    setTimeout(() => { if (!touched) chair.cushion = 'down'; }, 1900);
+    setTimeout(() => { if (!touched) chair.press(900); }, 1900);
     setTimeout(() => chair.classList.add('used'), 9000);
     if (!navigator.connection?.saveData) for (const hall of names) await chair.preload(hall).catch(() => {}); // 依序先載好其他廳，按下去就能立刻換
     // 離線瀏覽：椅子都載好之後，才把整個網站存進裝置，不和畫面搶網路
